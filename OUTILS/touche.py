@@ -61,6 +61,8 @@ def attendre_touche(duree: float) -> str:
         import msvcrt
 
         fin: float = time.time() + duree
+        if msvcrt.kbhit():
+            res = msvcrt.getwch()
         while res == "" and time.time() < fin:
             if msvcrt.kbhit():
                 res = msvcrt.getwch()

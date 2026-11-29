@@ -1,146 +1,100 @@
 import random
 import time
 
-from ASCII.ascii_cuisson import JAUNE_MAX, ORANGE_MAX, VERT_MAX, scene
+from ASCII.ascii_cuisson import JAUNE_MAX, ORANGE_MAX, VERT_MAX, afficher_cuisson
 from ASCII.ascii_gameover import couleurs_disponibles
-from OUTILS.touche import (activer_touches, attendre_touche, desactiver_touches,
-                           touches_disponibles, vider_touches)
-
-
-DUREE: int = 30                              # secondes pour cuire les raviolis
-TEMPERATURE_VISEE: list = [18, 42, 66, 100]  # vers quoi chauffe la casserole aux puissances 1 à 4
-VITESSE_CUISSON: float = 4.8                 # % de cuisson gagnés par seconde en zone verte
-TEMPS_ROUGE_MAX: float = 1.5                 # secondes en zone rouge avant que ça brûle
-BONUS_REPUTATION: int = 5
-DERIVE_PAS: float = 110                      # force des caprices de la température (plus grand = plus nerveux)
-DERIVE_MAX: float = 28                       # écart maximum du caprice, en degrés
-REACTIVITE: float = 1.15                     # vitesse à laquelle la casserole suit le thermostat
-
-MESSAGES: dict = {
-    "jaune": "Trop froid : la cuisson n'avance pas !",
-    "vert": "Parfait, ça cuit !",
-    "orange": "Trop chaud : ça n'avance plus, baisse un peu !",
-    "rouge": "ÇA BRÛLE !! BAISSE LE THERMOSTAT !",
-}
-
-
-def _zone(temperature: float) -> str:
-    """Nom de la zone de la barre de température."""
-    res: str = "rouge"
-    if temperature < JAUNE_MAX:
-        res = "jaune"
-    elif temperature < VERT_MAX:
-        res = "vert"
-    elif temperature < ORANGE_MAX:
-        res = "orange"
-    return res
-
-
-def _derive_suivante(derive: float, dt: float) -> float:
-    """Courant d'air, gaz capricieux... : la température visée dérive au hasard."""
-    res: float = derive + random.uniform(-DERIVE_PAS, DERIVE_PAS) * dt
-    return max(-DERIVE_MAX, min(DERIVE_MAX, res))
-
-
-def _temperature_suivante(temperature: float, puissance: int, derive: float, dt: float) -> float:
-    """La casserole se rapproche petit à petit de la température visée."""
-    visee: float = TEMPERATURE_VISEE[puissance - 1] + derive
-    res: float = temperature + (visee - temperature) * REACTIVITE * dt
-    return max(0, min(100, res))
-
-
-def _cuire() -> str:
-    """Joue la cuisson. Retourne "gagne", "brule" ou "temps"."""
-    debut: float = time.time()
-    dernier: float = debut
-    temperature: float = 20
-    puissance: int = 1
-    derive: float = 0
-    cuisson_exacte: float = 0
-    cuisson: int = 0
-    temps_rouge: float = 0
-    fin_plus_un: float = 0
-    resultat: str = "temps"
-    fini: bool = False
-
-    vider_touches()
-    while not fini:
-        maintenant: float = time.time()
-        dt: float = min(maintenant - dernier, 0.2)
-        dernier = maintenant
-
-        # la température évolue toute seule, le thermostat la fait monter ou descendre
-        derive = _derive_suivante(derive, dt)
-        temperature = _temperature_suivante(temperature, puissance, derive, dt)
-        zone: str = _zone(temperature)
-
-        # zone verte : la cuisson avance ; zone rouge : ça finit par brûler
-        if zone == "vert":
-            cuisson_exacte = cuisson_exacte + VITESSE_CUISSON * dt
-            if int(cuisson_exacte) > cuisson:
-                cuisson = min(100, int(cuisson_exacte))
-                fin_plus_un = maintenant + 0.3
-        if zone == "rouge":
-            temps_rouge = temps_rouge + dt
-        else:
-            temps_rouge = max(0, temps_rouge - dt / 2)
-
-        restant: int = min(DUREE, int(DUREE - (maintenant - debut)) + 1)
-        print("\033[H" + scene(restant, cuisson, temperature, puissance,
-                               maintenant < fin_plus_un, MESSAGES[zone], zone),
-              end="", flush=True)
-
-        if cuisson >= 100:
-            resultat = "gagne"
-            fini = True
-        elif temps_rouge >= TEMPS_ROUGE_MAX:
-            resultat = "brule"
-            fini = True
-        elif maintenant - debut >= DUREE:
-            fini = True
-        else:
-            touche: str = attendre_touche(0.05)
-            if touche in ["1", "2", "3", "4"]:
-                puissance = int(touche)
-    return resultat
+from OUTILS.touche import activer_touches, attendre_touche, desactiver_touches, touches_disponibles
 
 
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     print("                  ")
-    print("Dans la cuisine du casino, tu trouves une boîte de raviolis. Tu as faim !")
-    print("Tu décides de les faire chauffer... mais si tu rates la cuisson,")
-    print("tu risques de mettre le feu à toute la cuisine !")
+    print("Vous mettez les raviolis dans une casserole et vous allumez le gaz.")
+    print("Attention : si vous ratez la cuisson, vous risquez de mettre le feu à toute la cuisine !")
     print()
-    print(f"Remplis la barre de CUISSON à 100 % en moins de {DUREE} secondes.")
-    print("Les raviolis cuisent seulement quand la température est dans la zone VERTE.")
-    print("Règle le THERMOSTAT avec les touches 1, 2, 3 et 4 (1 = doux, 4 = très fort).")
-    print("Attention : la température bouge toute seule, et en zone ROUGE ça brûle !")
+    print("Remplissez la barre de cuisson à 100 % en moins de 30 secondes.")
+    print("Les raviolis cuisent seulement quand la température est dans la zone verte.")
+    print("Réglez le thermostat avec les touches 1, 2, 3 et 4.")
+    print("Si la température reste trop longtemps dans le rouge, les raviolis brûlent !")
 
     if not (touches_disponibles() and couleurs_disponibles()):
         print()
-        print("(Ce mini-jeu demande un vrai terminal, pas IDLE ni Thonny : tu manges les raviolis tièdes.)")
+        print("(Ce jeu ne marche pas dans IDLE ou Thonny : vous mangez les raviolis tièdes.)")
         res = 4
     else:
-        input("Appuie sur Entrée pour allumer le gaz... ")
+        input("Appuyez sur Entrée pour allumer le gaz... ")
         anciens: object = activer_touches()
         print("\033[2J", end="")
-        resultat: str = _cuire()
+
+        duree: int = 30
+        vitesse_cuisson: float = 0.40      # cuisson gagnée à chaque tour (0,1 s) en zone verte
+        temperatures_thermostat: list = [20, 45, 65, 100]
+
+        debut: float = time.time()
+        cuisson: float = 0
+        temperature: float = 20
+        puissance: int = 1
+        courant_air: int = 0               # décale la température visée par le thermostat
+        temps_rouge: int = 0               # nombre de tours passés dans le rouge
+        fin: str = ""
+
+        while fin == "":
+            temps_restant: int = duree - int(time.time() - debut)
+            ancienne_cuisson: int = int(cuisson)
+
+            # de temps en temps, un courant d'air change la température
+            if random.randint(1, 25) == 1:
+                courant_air = random.randint(-20, 20)
+
+            # la température se rapproche doucement de celle du thermostat
+            cible: int = temperatures_thermostat[puissance - 1] + courant_air
+            temperature = temperature + (cible - temperature) * 0.1 + random.randint(-3, 3)
+            if temperature < 0:
+                temperature = 0
+            if temperature > 100:
+                temperature = 100
+
+            # selon la zone, la cuisson avance ou les raviolis brûlent
+            if temperature < JAUNE_MAX:
+                message = "Trop froid : la cuisson n'avance pas !"
+            elif temperature < VERT_MAX:
+                message = "Parfait, ça cuit !"
+                cuisson = cuisson + vitesse_cuisson
+            elif temperature < ORANGE_MAX:
+                message = "Trop chaud : la cuisson n'avance plus !"
+            else:
+                message = "ÇA BRÛLE ! Baissez le thermostat !"
+                temps_rouge = temps_rouge + 1
+
+            afficher_cuisson(int(cuisson), temperature, puissance, temps_restant,
+                             int(cuisson) > ancienne_cuisson, message)
+
+            if cuisson >= 100:
+                fin = "gagne"
+            elif temps_rouge >= 20:
+                fin = "brule"
+            elif temps_restant <= 0:
+                fin = "temps"
+
+            # touche tapée pendant ce tour : 1, 2, 3 ou 4
+            touche: str = attendre_touche(0)
+            if touche in ["1", "2", "3", "4"]:
+                puissance = int(touche)
+            time.sleep(0.1)
+
         desactiver_touches(anciens)
         print("\033[2J\033[H", end="")
 
-        if resultat == "gagne":
-            print("Les raviolis sont parfaitement chauds ! Tu te régales.")
-            print(f"Le chef serait fier de toi : ta réputation augmente de {BONUS_REPUTATION} points.")
-            gameState["reputation"] = gameState["reputation"] + BONUS_REPUTATION
+        if fin == "gagne":
+            print("Vous avez bien mangé. Vous vous dirigez maintenant vers l'entretien.")
+            gameState["reputation"] = gameState["reputation"] + 5
             res = 4
-        elif resultat == "brule":
-            print("Les raviolis noircissent, la fumée monte... et la casserole prend feu !")
-            print("La cuisine s'embrase !")
+        elif fin == "brule":
+            print("Les raviolis brûlent et la cuisine prend feu !")
             res = 8
         else:
-            print(f"{DUREE} secondes ont passé et les raviolis ne sont toujours pas cuits.")
-            print("Tu as oublié la casserole sur le gaz : elle surchauffe et prend feu !")
+            print("Le temps est écoulé : les raviolis ne sont pas cuits et le gaz est resté allumé...")
+            print("La cuisine prend feu !")
             res = 8
     return res
