@@ -8,8 +8,8 @@ BLANC = "\033[97m"
 RESET = "\033[0m"
 
 # Limites des zones de la barre de température (de 0 à 100)
-JAUNE_MAX = 35      # en dessous : trop froid
-VERT_MAX = 55       # jusqu'ici : la cuisson avance, au-dessus : ça brûle
+JAUNE_MAX = 40      # en dessous : trop froid
+VERT_MAX = 52       # jusqu'ici : la cuisson avance, au-dessus : ça brûle
 
 LARGEUR = 40        # largeur des barres
 

@@ -1,4 +1,3 @@
-import random
 import time
 
 from ASCII.ascii_cuisson import JAUNE_MAX, VERT_MAX, afficher_cuisson
@@ -15,7 +14,9 @@ def page6(gameState: dict) -> int:
     print()
     print("Remplissez la barre de cuisson à 100 %, vous avez tout votre temps.")
     print("Les raviolis cuisent seulement quand la température est dans la zone verte.")
-    print("Réglez le thermostat avec les touches 1, 2, 3 et 4.")
+    print("Réglez le thermostat avec les touches 1, 2, 3 et 4 :")
+    print("  1 = la température baisse, 2 = elle monte, 3 = elle monte très vite")
+    print("  4 = les raviolis brûlent tout de suite, n'y touchez pas !")
     print("Si la température reste plus d'une seconde dans le rouge, la cuisine prend feu !")
 
     if not (touches_disponibles() and couleurs_disponibles()):
@@ -28,25 +29,20 @@ def page6(gameState: dict) -> int:
         print("\033[2J", end="")
 
         vitesse_cuisson: float = 0.40      # cuisson gagnée à chaque tour (0,1 s) en zone verte
-        temperatures_thermostat: list = [20, 45, 65, 100]
+        variations: list = [-4, 5, 12]     # de combien la température change à chaque tour (touches 1, 2, 3)
 
         cuisson: float = 0
         temperature: float = 20
-        puissance: int = 1
-        courant_air: int = 0               # décale la température visée par le thermostat
+        puissance: int = 2
         temps_rouge: int = 0               # nombre de tours de suite passés dans le rouge
         fin: str = ""
 
         while fin == "":
             ancienne_cuisson: int = int(cuisson)
 
-            # de temps en temps, un courant d'air change la température
-            if random.randint(1, 15) == 1:
-                courant_air = random.randint(-30, 30)
-
-            # la température se rapproche doucement de celle du thermostat
-            cible: int = temperatures_thermostat[puissance - 1] + courant_air
-            temperature = temperature + (cible - temperature) * 0.1 + random.randint(-4, 4)
+            # le thermostat fait monter ou baisser la température
+            if puissance < 4:
+                temperature = temperature + variations[puissance - 1]
             if temperature < 0:
                 temperature = 0
             if temperature > 100:
@@ -69,7 +65,7 @@ def page6(gameState: dict) -> int:
 
             if cuisson >= 100:
                 fin = "gagne"
-            elif temps_rouge >= 10:
+            elif temps_rouge >= 10 or puissance == 4:
                 fin = "brule"
 
             # touche tapée pendant ce tour : 1, 2, 3 ou 4
