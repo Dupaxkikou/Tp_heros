@@ -5,7 +5,7 @@ def page2(gameState: dict) -> int:
     print("Vous arrivez dans la cuisine, vous mourrez de faim.")
     print("Des raviolis son posés sur le plan de travail.")
     print("Que faites-vous ?")
-    print("1 - Vous les cuisinez    2 - Vous tapez les meilleurs biscuit qui depasse du verstiaire d'un cuisinier")
+    print("1 - Vous les cuisinez    2 - La flemme et vous fouillez les vestiairses a la recherche de biscuits")
     choix: str = input("> ")
 
     if choix == "1":
