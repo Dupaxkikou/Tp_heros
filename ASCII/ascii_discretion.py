@@ -77,4 +77,4 @@ def scene(pas: int, total: int, curseur: int, zone: int, erreurs: int,
     lignes.append(colonne(11) + fg(CYAN) + "BRUIT " + jauge
                   + colonne(40) + fg(BLANC) + "pas " + str(pas) + " / " + str(total))
 
-    return "\033[2K" + "\n\033[2K".join(lignes) + "\033[J"
+    return "\033[2K" + "\n\033[2K".join(lignes) + "\033[J\033[0m"
