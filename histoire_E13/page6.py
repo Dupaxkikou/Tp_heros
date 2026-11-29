@@ -44,12 +44,12 @@ def page6(gameState: dict) -> int:
             ancienne_cuisson: int = int(cuisson)
 
             # de temps en temps, un courant d'air change la température
-            if random.randint(1, 25) == 1:
-                courant_air = random.randint(-20, 20)
+            if random.randint(1, 15) == 1:
+                courant_air = random.randint(-30, 30)
 
             # la température se rapproche doucement de celle du thermostat
             cible: int = temperatures_thermostat[puissance - 1] + courant_air
-            temperature = temperature + (cible - temperature) * 0.1 + random.randint(-3, 3)
+            temperature = temperature + (cible - temperature) * 0.1 + random.randint(-4, 4)
             if temperature < 0:
                 temperature = 0
             if temperature > 100:
