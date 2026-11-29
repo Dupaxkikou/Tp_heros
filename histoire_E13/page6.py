@@ -21,7 +21,7 @@ def page6(gameState: dict) -> int:
     anciens: object = activer_touches()
     print("\033[2J", end="")
 
-    vitesse_cuisson: float = 0.40      # cuisson gagnée à chaque tour (0,1 s) en zone verte
+    vitesse_cuisson: float = 0.57      # cuisson gagnée à chaque tour (0,1 s) en zone verte
     variations: list = [-4, 5, 12]     # de combien la température change à chaque tour (touches 1, 2, 3)
 
     cuisson: float = 0
