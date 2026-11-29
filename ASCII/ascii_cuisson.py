@@ -3,15 +3,13 @@
 ROUGE = "\033[31m"
 VERT = "\033[32m"
 JAUNE = "\033[33m"
-ORANGE = "\033[38;5;208m"
 GRIS = "\033[90m"
 BLANC = "\033[97m"
 RESET = "\033[0m"
 
 # Limites des zones de la barre de température (de 0 à 100)
 JAUNE_MAX = 35      # en dessous : trop froid
-VERT_MAX = 55       # jusqu'ici : la cuisson avance
-ORANGE_MAX = 70     # jusqu'ici : trop chaud, au-dessus : ça brûle
+VERT_MAX = 55       # jusqu'ici : la cuisson avance, au-dessus : ça brûle
 
 LARGEUR = 40        # largeur des barres
 
@@ -31,15 +29,13 @@ def couleur_zone(temperature: float) -> str:
         couleur = JAUNE
     elif temperature < VERT_MAX:
         couleur = VERT
-    elif temperature < ORANGE_MAX:
-        couleur = ORANGE
     else:
         couleur = ROUGE
     return couleur
 
 
 def afficher_cuisson(cuisson: int, temperature: float, puissance: int,
-                     temps_restant: int, plus_un: bool, message: str) -> None:
+                     plus_un: bool, message: str) -> None:
     """Affiche l'écran du jeu : la casserole ne bouge pas, seules les barres changent."""
     print("\033[H", end="")                      # retour en haut de l'écran
 
@@ -72,7 +68,6 @@ def afficher_cuisson(cuisson: int, temperature: float, puissance: int,
         else:
             texte = texte + GRIS + " " + str(i) + " " + RESET + "  "
     print(texte + "\033[K")
-    print("Temps restant".ljust(14) + str(temps_restant) + " s" + "\033[K")
     print("\033[K")
 
     print(" " * 14 + couleur_zone(temperature) + message + RESET + "\033[K")
