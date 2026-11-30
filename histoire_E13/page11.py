@@ -1,50 +1,31 @@
-import random
-import time
+from ASCII.ascii_discretion import afficher_labyrinthe
 
-from ASCII.ascii_discretion import CENTRE, LARGEUR_BARRE, scene
-
-TOTAL_PAS: int = 8
-ERREURS_PERMISES: int = 2
-
-MESSAGES_ERREUR: list = [
-    "CRAC ! Le parquet grince... elle remue un peu.",
-    "CRAAAC ! Elle ouvre un oeil... une erreur de plus = fin !",
-    "CRAAAAC ! Elle se réveille !",
+# S = départ, E = sortie, # = mur
+LABYRINTHE: list = [
+    "#############################",
+    "#S      #   #         # #   #",
+    "####### # # # ####### # # # #",
+    "#       # # #     #   #   # #",
+    "# ####### # ##### # ####### #",
+    "# #     # #   #   #   #     #",
+    "# ### # # ### # ##### # ### #",
+    "#     #   # #   #   #   # # #",
+    "########### ##### # ##### # #",
+    "#           #     #       # #",
+    "# ### ####### ##### ####### #",
+    "#   #             #        E#",
+    "#############################",
 ]
 
-
-def _demi_zone(pas: int) -> int:
-    """Taille de la zone verte : elle rétrécit au fil des pas."""
-    res: int = 4
-    if pas >= 7:
-        res = 1
-    elif pas >= 4:
-        res = 2
-    elif pas >= 2:
-        res = 3
-    return res
+RAYON: int = 2      # distance à laquelle on voit autour de soi
 
 
-def _jouer_un_pas(pas: int, erreurs: int) -> int:
-    """Le joueur compte dans sa tête : il appuie sur Entrée pour lever le pied,
-    puis une 2e fois après la durée demandée pour le poser.
-    Retourne la case du curseur : 8 cases d'écart = 1 seconde d'erreur."""
-    cible: float = random.randint(10, 30) / 10          # entre 1,0 et 3,0 secondes
-
-    print("\033[H" + scene(pas, TOTAL_PAS, CENTRE, _demi_zone(pas), erreurs, ERREURS_PERMISES,
-                           f"Comptez {cible} secondes dans votre tête", True), end="", flush=True)
-    print()
-    input("Entrée : vous levez le pied... ")
-    debut: float = time.time()
-    input("Entrée : vous posez le pied ! ")
-    duree: float = time.time() - debut
-
-    curseur: int = CENTRE + int((duree - cible) * 8)
-    if curseur < 0:
-        curseur = 0
-    if curseur > LARGEUR_BARRE - 1:
-        curseur = LARGEUR_BARRE - 1
-    return curseur
+def _voir(vus: list, x: int, y: int) -> None:
+    """Marque comme vues les cases éclairées autour du joueur."""
+    for ligne in range(len(LABYRINTHE)):
+        for colonne in range(len(LABYRINTHE[ligne])):
+            if (colonne - x) ** 2 + (ligne - y) ** 2 <= RAYON ** 2:
+                vus[ligne][colonne] = True
 
 
 def page11(gameState: dict) -> int:
@@ -52,39 +33,54 @@ def page11(gameState: dict) -> int:
 
     print("                  ")
     print("Vous vous levez sans un bruit. Elle dort toujours à côté de vous.")
-    print("Le parquet est très vieux : chaque pas doit être parfait.")
+    print("Mais il fait nuit noire et vous ne connaissez pas du tout cet endroit...")
+    print("Trouvez la sortie à tâtons : vous ne voyez que quelques cases autour de vous.")
     print()
-    print("Pour chaque pas, on vous donne une durée : appuyez sur Entrée pour lever le pied,")
-    print("comptez cette durée dans votre tête, puis appuyez de nouveau sur Entrée pour le poser.")
-    print("Plus vous êtes précis, plus le curseur est dans la zone verte.")
-    print(f"Il faut faire {TOTAL_PAS} pas jusqu'à la sortie. À la {ERREURS_PERMISES + 1}e erreur, elle se réveille !")
+    print("Déplacez-vous avec  z = haut   s = bas   q = gauche   d = droite")
+    print("Vous pouvez en taper plusieurs d'un coup, par exemple : zzdd")
     input("Appuyez sur Entrée pour commencer... ")
     print("\033[2J", end="")
 
-    pas: int = 0
-    erreurs: int = 0
-    while pas < TOTAL_PAS and erreurs <= ERREURS_PERMISES:
-        curseur: int = _jouer_un_pas(pas, erreurs)
-        reussi: bool = abs(curseur - CENTRE) <= _demi_zone(pas)
-        message: str = "Pas silencieux !"
-        if reussi:
-            pas = pas + 1
-        else:
-            erreurs = erreurs + 1
-            message = MESSAGES_ERREUR[erreurs - 1]
+    # le joueur commence sur la case S
+    x: int = 1
+    y: int = 1
+    coups: int = 0
+    message: str = "Où aller ? (z, q, s, d)"
 
-        print("\033[H" + scene(pas, TOTAL_PAS, curseur, _demi_zone(pas), erreurs,
-                                ERREURS_PERMISES, message, reussi), end="", flush=True)
-        time.sleep(1.2)
+    # aucune case n'est vue au début
+    vus: list = []
+    for ligne in range(len(LABYRINTHE)):
+        vus.append([False] * len(LABYRINTHE[ligne]))
+    _voir(vus, x, y)
 
-    print("\033[2J\033[H", end="")
+    while LABYRINTHE[y][x] != "E":
+        afficher_labyrinthe(LABYRINTHE, vus, x, y, RAYON, coups, message)
+        deplacements: str = input("> ")
+        message = "Où aller ? (z, q, s, d)"
 
-    if erreurs > ERREURS_PERMISES:
-        print("Elle se réveille en sursaut et se met à hurler à pleins poumons !")
-        print("La sécurité du casino arrive en courant.")
-        res = -1
-    else:
-        print("Vous atteignez la porte et la refermez sans un bruit.")
-        print("Direction l'entretien d'embauche !")
-        res = 12
+        for lettre in deplacements:
+            nouveau_x: int = x
+            nouveau_y: int = y
+            if lettre == "z":
+                nouveau_y = y - 1
+            elif lettre == "s":
+                nouveau_y = y + 1
+            elif lettre == "q":
+                nouveau_x = x - 1
+            elif lettre == "d":
+                nouveau_x = x + 1
+
+            if LABYRINTHE[nouveau_y][nouveau_x] == "#":
+                message = "Aïe ! Vous heurtez un mur dans le noir..."
+            elif LABYRINTHE[y][x] != "E":
+                x = nouveau_x
+                y = nouveau_y
+                coups = coups + 1
+                _voir(vus, x, y)
+
+    afficher_labyrinthe(LABYRINTHE, vus, x, y, RAYON, coups, "La porte ! Vous êtes dehors !")
+    print()
+    print("Vous atteignez la porte et la refermez sans un bruit.")
+    print("Direction l'entretien d'embauche !")
+    res = 12
     return res
