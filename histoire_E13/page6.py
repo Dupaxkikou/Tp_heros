@@ -1,7 +1,7 @@
 import time
 
 from ASCII.ascii_cuisson import JAUNE_MAX, VERT_MAX, afficher_cuisson
-from ASCII.ascii_gameover import couleurs_disponibles
+from ASCII.ascii_feu import ascii_feu
 from OUTILS.touche import activer_touches, attendre_touche, desactiver_touches, touches_disponibles
 
 
@@ -75,6 +75,7 @@ def page6(gameState: dict) -> int:
         gameState["reputation"] = gameState["reputation"] + 5
         res = 4
     else:
+        ascii_feu()
         print("Les raviolis brûlent et la cuisine prend feu !")
         res = 8
     return res
