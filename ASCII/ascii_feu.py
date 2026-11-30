@@ -1,20 +1,31 @@
+"""
+ascii_feu : animation du feu en pixel art, dans le même style que le GAME OVER.
+
+Chaque caractère "▀" dessine 2 pixels l'un au-dessus de l'autre.
+Nécessite un terminal qui gère les couleurs ANSI, sinon une version texte est affichée.
+"""
+
 import random
 import time
 
-from ASCII.ascii_cuisson import CASSEROLE
-from ASCII.ascii_gameover import couleurs_disponibles
+from ASCII.ascii_gameover import POLICE, RESET, bg, couleurs_disponibles, fg
 
-ROUGE = "\033[31m"
-ORANGE = "\033[38;5;208m"
-JAUNE = "\033[93m"
-GRIS = "\033[90m"
-RESET = "\033[0m"
+LARGEUR = 60          # largeur de l'image en pixels
+HAUTEUR = 36          # hauteur de l'image en pixels (2 pixels par ligne du terminal)
+NB_IMAGES = 70        # durée de l'animation
 
-LARGEUR = 50          # largeur du feu
-HAUTEUR = 14          # hauteur maximale des flammes
+# Couleurs du feu, de la plus froide (fond) à la plus chaude (cœur de la flamme)
+PALETTE_FEU = [(13, 2, 34), (50, 5, 40), (90, 8, 45), (140, 12, 40),
+               (190, 25, 35), (225, 50, 25), (240, 90, 15), (250, 130, 10),
+               (255, 170, 20), (255, 205, 50), (255, 230, 110), (255, 248, 190)]
+COULEUR_TEXTE = (209, 248, 255)                  # blanc bleuté, comme le GAME OVER
 
-# les langues de feu : (position, hauteur maximale)
-LANGUES = [(5, 6), (11, 9), (17, 11), (25, 14), (33, 12), (39, 9), (45, 6)]
+# Les deux lettres qui manquent dans la police du GAME OVER (le E y est déjà)
+POLICE_FEU = {
+    "F": ["#####", "#....", "#....", "####.", "#....", "#....", "#...."],
+    "U": ["#...#", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+    "E": POLICE["E"],
+}
 
 MESSAGES = [
     "Une petite flamme apparaît sur la gazinière...",
@@ -24,68 +35,96 @@ MESSAGES = [
 ]
 
 
+def grille_texte() -> list:
+    """Retourne la grille des pixels pleins (True) du mot FEU, centré dans l'image."""
+    res = []
+    for y in range(HAUTEUR):
+        ligne = []
+        for x in range(LARGEUR):
+            ligne.append(False)
+        res.append(ligne)
+
+    for rang in range(7):
+        # on colle les lettres de FEU, séparées par une colonne vide
+        motif = ""
+        for lettre in "FEU":
+            if lettre != "F":
+                motif += "."
+            motif += POLICE_FEU[lettre][rang]
+        # chaque pixel de la police fait 2 pixels de large et 2 de haut
+        for x in range(len(motif)):
+            if motif[x] == "#":
+                for dy in range(2):
+                    for dx in range(2):
+                        res[10 + rang * 2 + dy][(LARGEUR - len(motif) * 2) // 2 + x * 2 + dx] = True
+    return res
+
+
+def mettre_a_jour_feu(chaleur: list, croissance: float) -> None:
+    """Fait monter la chaleur d'un cran : la flamme se refroidit en montant."""
+    derniere = len(chaleur) - 1
+    # tout en bas, le gaz chauffe de plus en plus fort
+    for x in range(LARGEUR):
+        chaleur[derniere][x] = int((len(PALETTE_FEU) - 1) * croissance)
+
+    for y in range(derniere):
+        for x in range(LARGEUR):
+            # la chaleur vient d'en dessous, légèrement décalée sur le côté
+            source = min(max(x + random.randint(-1, 1), 0), LARGEUR - 1)
+            valeur = chaleur[y + 1][source]
+            if random.randint(0, 9) < 4:
+                valeur -= 1
+            chaleur[y][x] = max(valeur, 0)
+
+
+def couleur_pixel(chaleur: list, grille: list, seuils: list, progression: float,
+                  x: int, y: int) -> tuple:
+    """Retourne la couleur du pixel (x, y) : lettre du texte ou flamme."""
+    if grille[y][x] and seuils[y][x] <= progression:
+        res = COULEUR_TEXTE
+    else:
+        res = PALETTE_FEU[chaleur[y][x]]
+    return res
+
+
+def afficher_image(chaleur: list, grille: list, seuils: list, progression: float) -> None:
+    """Dessine l'image : chaque "▀" donne la couleur de 2 pixels superposés."""
+    print("\033[H", end="")
+    for y in range(0, HAUTEUR, 2):
+        ligne = ""
+        for x in range(LARGEUR):
+            haut = couleur_pixel(chaleur, grille, seuils, progression, x, y)
+            bas = couleur_pixel(chaleur, grille, seuils, progression, x, y + 1)
+            ligne += fg(haut) + bg(bas) + "▀"
+        print(ligne + RESET)
+
+
 def ascii_feu() -> None:
-    """Animation automatique : le feu sort de la casserole et envahit la cuisine."""
+    """Affiche l'animation du feu (ou la version texte simple sans couleurs)."""
     if not couleurs_disponibles():
         for message in MESSAGES:
             print(message)
             time.sleep(1)
     else:
+        chaleur = []
+        seuils = []
+        for y in range(HAUTEUR):
+            chaleur.append([0] * LARGEUR)
+            seuils.append([])
+            for x in range(LARGEUR):
+                seuils[y].append(random.random())
+        grille = grille_texte()
+
         print("\033[2J", end="")
-        for image in range(45):
-            croissance: int = min(image * 100 // 30, 100)       # de 0 à 100 % : le feu grandit
-
-            # hauteur de chaque colonne = la plus haute des langues de feu
-            hauteurs: list = [0] * LARGEUR
-            for langue in LANGUES:
-                force: int = langue[1] * croissance // 100 + random.randint(-1, 1)
-                for colonne in range(LARGEUR):
-                    h: int = force - abs(colonne - langue[0]) * force // 7
-                    if h > hauteurs[colonne]:
-                        hauteurs[colonne] = h
-
-            # on remplit la grille ligne par ligne, du haut vers le bas
-            grille: list = []
-            for ligne in range(HAUTEUR, 0, -1):
-                texte: str = ""
-                for colonne in range(LARGEUR):
-                    h = hauteurs[colonne]
-                    if ligne > h:
-                        if random.randint(1, 60) == 1 and ligne <= h + 5 and h > 0:
-                            texte = texte + JAUNE + "."        # une étincelle
-                        else:
-                            texte = texte + " "
-                    else:
-                        if ligne * 3 > h * 2:
-                            texte = texte + ROUGE
-                        elif ligne * 3 > h:
-                            texte = texte + ORANGE
-                        else:
-                            texte = texte + JAUNE
-                        if ligne == h:
-                            texte = texte + "^"
-                        else:
-                            texte = texte + random.choice(["(", ")", "|", "*"])
-                grille.append(texte + RESET)
-
-            print("\033[H", end="")
-            for texte in grille:
-                print(texte + "\033[K")
-            for ligne in CASSEROLE:
-                print("    " + GRIS + ligne + RESET + "\033[K")
-
-            # le message change toutes les 10 images, le dernier clignote
-            print("\033[K")
-            if image < 30:
-                print("    " + ORANGE + MESSAGES[image // 10] + RESET + "\033[K")
-            elif image % 2 == 0:
-                print("    " + ROUGE + MESSAGES[3] + RESET + "\033[K")
-            else:
-                print("    " + JAUNE + MESSAGES[3] + RESET + "\033[K")
-            time.sleep(0.1)
+        for image in range(NB_IMAGES):
+            croissance = min(image / 35, 1)                  # le feu grandit peu à peu
+            progression = max((image - 40) / 25, 0)          # puis le mot FEU apparaît
+            mettre_a_jour_feu(chaleur, croissance)
+            afficher_image(chaleur, grille, seuils, progression)
+            time.sleep(0.06)
         time.sleep(1.5)
     print("\033[2J\033[H", end="")
 
 
 if __name__ == "__main__":
-    ascii_feu()
+    ascii_feu()   # pour tester l'animation seule : python ASCII/ascii_feu.py
