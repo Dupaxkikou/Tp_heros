@@ -6,8 +6,8 @@ def page1(gameState: dict) -> int:
 
     effacer()
     print("                  ")
-    print(f"{gameState['nom']}, 23h10 : vous arrivez devant le GRAND CASINO ROYAL pour votre premier jour de travail.")
-    print("Un jeune RS6 full black ABERRANTTT ffro est garé devant l'entrée. Le directeur est introuvable...")
+    ecrire(f"{gameState['nom']}, 23h10 : vous arrivez devant le GRAND CASINO ROYAL pour votre premier jour de travail.")
+    ecrire("Un jeune RS6 full black ABERRANTTT ffro est garé devant l'entrée. Le directeur est introuvable...")
     print(f"Que faites-vous ,{gameState['nom']} ?")
     print("1 - Entrer par la grande porte du casino   2 - Passer discrètement par le porte du staff")
     choix: str = input("> ")
