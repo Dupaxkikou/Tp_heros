@@ -1,4 +1,5 @@
 import random
+import time
 
 from ASCII.ascii_morpion import afficher_morpion
 
@@ -73,6 +74,8 @@ def _partie(message: str) -> str:
             elif " " not in plateau:
                 fin = "egalite"
             else:
+                afficher_morpion(plateau, "L'adversaire réfléchit...")
+                time.sleep(random.randint(1, 3))        # il réfléchit entre 1 et 3 secondes
                 case_ordi: int = _coup_ordi(plateau)
                 plateau[case_ordi] = "O"
                 message = "L'adversaire a joué en case " + str(case_ordi + 1) + ". À vous !"
