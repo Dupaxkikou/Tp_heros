@@ -1,12 +1,11 @@
-def page12(gameState: dict) -> int:
-    print("Une sirene de police retentit !")
-    print("\a", end="", flush=True)
-    print("""
-       ______
-  ____/ POLICE\\____
-  [ ROUGE ] [ BLEU ]
-    """)
-    res: int = 13  # A remplacer par la page suivante voulue
-    return res
+import time
 
-#cest de la merde (copilot la fait )
+from ASCII.ascii_police import ascii_police
+
+
+def page12(gameState: dict) -> int:
+    res: int = -1                     # GAME OVER
+
+    ascii_police(gameState["nom"])    # image fixe de la voiture de police
+    time.sleep(4)                     # on la laisse 2 secondes, puis le GAME OVER s'affiche
+    return res
