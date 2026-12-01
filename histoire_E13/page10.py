@@ -1,3 +1,6 @@
+from OUTILS.ecrire import effacer
+
+
 def page10(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
     effacer()
@@ -5,7 +8,7 @@ def page10(gameState: dict) -> int:
     print("En cherchant un extincteur, vous tombez sur une malette étrange")
     print("Ca a l'air d'etre une malette de jetons de casino, mais vous ne savez pas à qui elle appartient.")
     print("Que faites-vous ?")
-print("1 - Vous volez le contenus de la malette    2 - Vous passez votre chemin et vous allez directement au casino.")
+    print("1 - Vous volez le contenus de la malette    2 - Vous passez votre chemin et vous allez directement au casino.")
     choix: str = input("> ")
 
     if choix == "1":

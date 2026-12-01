@@ -1,4 +1,7 @@
-def page6(gameState: dict) -> int:
+from OUTILS.ecrire import effacer
+
+
+def page14(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     effacer()
@@ -11,7 +14,7 @@ def page6(gameState: dict) -> int:
     choix: str = input("> ")
 
     if "malette de jetons" in gameState["inventaire"]:
-        res 26
+        res = 26
     elif choix == "1":
         res = 16
     elif choix == "2":
