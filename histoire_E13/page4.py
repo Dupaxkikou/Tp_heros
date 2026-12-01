@@ -14,9 +14,9 @@ def page4(gameState: dict) -> int:
 
     if choix == "1":
         gameState["inventaire"].append("malette de jetons")
-        res = 11
+        res = 13
     elif choix == "2":
-        res = 11
+        res = 13
     else:
         print("Choix innvalide.")
         res = 4
