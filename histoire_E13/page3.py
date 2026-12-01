@@ -1,7 +1,5 @@
-
-
 def effacer():
-    print("\n" * 50)
+    print("\033[2J\033[H", end="")
 
 
 def page3(gameState: dict) -> int:
