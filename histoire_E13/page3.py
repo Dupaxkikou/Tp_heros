@@ -1,9 +1,12 @@
+
+
 def effacer():
-    print("\033[2J\033[H", end="")
+    print("\n" * 50)
 
 
 def page3(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+    effacer()
 
     print("                  ")
     print("Vous entrez dans le casino. Un receptionniste vous acceuillle avec un grand sourire")

@@ -1,6 +1,9 @@
+def effacer():
+    print("\n" * 50)
+
 def page4(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
-
+    effacer()
     print("                  ")
     print("Vous vous approchez des vestiaires du personnel")
     print("Vous trouvez une malette étrange qui contient 400 euros de jetons de casinp")
