@@ -3,6 +3,7 @@ def effacer():
 
 def page4(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+    
     effacer()
     print("                  ")
     print("Vous vous approchez des vestiaires du personnel")

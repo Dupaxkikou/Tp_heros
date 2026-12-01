@@ -5,6 +5,7 @@ def effacer():
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
+    effacer()
     print("                  ")
     print("")
     print("")
