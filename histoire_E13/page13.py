@@ -53,39 +53,33 @@ def _coup_ordi(plateau: list) -> int:
     return res
 
 
-def _demander_case(plateau: list) -> int:
-    """Demande une case au joueur jusqu'à ce qu'elle soit valide."""
-    res: int = -1
-    while res == -1:
-        choix: str = input("Votre case (1 à 9) > ")
-        if choix in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
-            if plateau[int(choix) - 1] == " ":
-                res = int(choix) - 1
-            else:
-                print("Cette case est déjà prise.")
-        else:
-            print("Tapez un chiffre de 1 à 9.")
-    return res
-
-
-def _partie() -> str:
+def _partie(message: str) -> str:
     """Joue une partie : retourne "gagne", "perdu" ou "egalite"."""
     plateau: list = [" "] * 9
     fin: str = ""
     while fin == "":
-        afficher_morpion(plateau)
-        plateau[_demander_case(plateau)] = "X"
-        if _gagnant(plateau) == "X":
-            fin = "gagne"
-        elif " " not in plateau:
-            fin = "egalite"
+        afficher_morpion(plateau, message)
+        choix: str = input("Votre case (1 à 9) > ")
+
+        if choix not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
+            message = "Tapez un chiffre de 1 à 9."
+        elif plateau[int(choix) - 1] != " ":
+            message = "Cette case est déjà prise."
         else:
-            case_ordi: int = _coup_ordi(plateau)
-            plateau[case_ordi] = "O"
-            print("L'adversaire joue en case " + str(case_ordi + 1) + ".")
-            if _gagnant(plateau) == "O":
-                fin = "perdu"
-    afficher_morpion(plateau)
+            plateau[int(choix) - 1] = "X"
+            message = "À vous de jouer."
+            if _gagnant(plateau) == "X":
+                fin = "gagne"
+            elif " " not in plateau:
+                fin = "egalite"
+            else:
+                case_ordi: int = _coup_ordi(plateau)
+                plateau[case_ordi] = "O"
+                message = "L'adversaire a joué en case " + str(case_ordi + 1) + ". À vous !"
+                if _gagnant(plateau) == "O":
+                    fin = "perdu"
+
+    afficher_morpion(plateau, "Partie terminée.")
     return fin
 
 
@@ -95,17 +89,20 @@ def page13(gameState: dict) -> int:
     print("                  ")
     print("Un inconnu vous propose une partie de morpion. Vous jouez X et vous commencez.")
     print("Gagnez pour continuer. Si vous perdez, ou si vous faites deux égalités de suite, c'est fini !")
+    input("Appuyez sur Entrée pour commencer... ")
 
     egalites: int = 0
     resultat: str = ""
+    message: str = "À vous de jouer."
     while resultat == "":
-        partie: str = _partie()
+        partie: str = _partie(message)
         if partie == "egalite":
             egalites = egalites + 1
             if egalites == 2:
                 resultat = "perdu"
             else:
-                print("Égalité ! On rejoue, mais une deuxième égalité de suite vous sera fatale.")
+                message = "Égalité ! Une 2e égalité de suite vous sera fatale."
+                input("Égalité ! Appuyez sur Entrée pour rejouer... ")
         else:
             resultat = partie
 

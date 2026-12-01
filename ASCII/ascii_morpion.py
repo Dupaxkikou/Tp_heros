@@ -20,8 +20,8 @@ def _symbole(plateau: list, i: int) -> str:
     return res
 
 
-def afficher_morpion(plateau: list) -> None:
-    """Affiche la grille : les cases vides montrent leur numéro."""
+def afficher_morpion(plateau: list, message: str) -> None:
+    """Redessine la grille au même endroit : les cases vides montrent leur numéro."""
     if not couleurs_disponibles():
         for ligne in range(3):
             texte = ""
@@ -31,17 +31,21 @@ def afficher_morpion(plateau: list) -> None:
                     case = str(ligne * 3 + colonne + 1)
                 texte = texte + " " + case + " |"
             print(texte[:-1])
+        print(message)
     else:
-        print()
-        print("   " + JAUNE + "M O R P I O N" + RESET)
-        print("  ┌───┬───┬───┐")
+        print("\033[H", end="")                      # on revient en haut de l'écran
+        print("\033[K")
+        print("   " + JAUNE + "M O R P I O N" + RESET + "\033[K")
+        print("  ┌───┬───┬───┐\033[K")
         for ligne in range(3):
             texte = "  │"
             for colonne in range(3):
                 texte = texte + " " + _symbole(plateau, ligne * 3 + colonne) + " │"
-            print(texte)
+            print(texte + "\033[K")
             if ligne < 2:
-                print("  ├───┼───┼───┤")
-        print("  └───┴───┴───┘")
-        print("  Vous : " + ROUGE + "X" + RESET + "   Adversaire : " + CYAN + "O" + RESET)
-        print()
+                print("  ├───┼───┼───┤\033[K")
+        print("  └───┴───┴───┘\033[K")
+        print("  Vous : " + ROUGE + "X" + RESET + "   Adversaire : " + CYAN + "O" + RESET + "\033[K")
+        print("\033[K")
+        print("  " + JAUNE + message + RESET + "\033[K")
+        print("\033[J", end="")                      # on efface ce qui restait en dessous
