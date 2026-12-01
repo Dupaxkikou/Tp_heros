@@ -1,4 +1,4 @@
-def attendre(n=150000):
+def attendre(n=300000):
     for i in range(n):
         pass
 
