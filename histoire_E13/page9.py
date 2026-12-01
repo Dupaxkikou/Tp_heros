@@ -1,6 +1,10 @@
+def effacer():
+    print("\033[2J\033[H", end="")
+
 def page9(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
+    effacer()
     print("                  ")
     print("Tu a dormis pendant 1h")
     print("En te reveillant tu vois une femme en train de dormir sur le lit en string ficelle Victoria Secret à côté de toi")

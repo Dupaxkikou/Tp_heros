@@ -1,22 +1,9 @@
+import random
+
+from ASCII.ascii_morpion import afficher_morpion
+
 # les 8 lignes gagnantes (numéros de cases de 0 à 8)
 LIGNES: list = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
-
-
-def _afficher(plateau: list) -> None:
-    """Affiche la grille : les cases vides montrent leur numéro."""
-    cases: list = []
-    for i in range(9):
-        if plateau[i] == " ":
-            cases.append(str(i + 1))
-        else:
-            cases.append(plateau[i])
-    print()
-    print(" " + cases[0] + " | " + cases[1] + " | " + cases[2])
-    print("---+---+---")
-    print(" " + cases[3] + " | " + cases[4] + " | " + cases[5])
-    print("---+---+---")
-    print(" " + cases[6] + " | " + cases[7] + " | " + cases[8])
-    print()
 
 
 def _gagnant(plateau: list) -> str:
@@ -45,8 +32,16 @@ def _case_gagnante(plateau: list, symbole: str) -> int:
 
 
 def _coup_ordi(plateau: list) -> int:
-    """L'adversaire (O) : il gagne si possible, sinon il bloque, sinon centre, coins, côtés."""
-    res: int = _case_gagnante(plateau, "O")
+    """L'adversaire (O) : il gagne si possible, sinon il bloque, sinon centre, coins, côtés.
+    Mais une fois sur quatre, il joue au hasard (il est distrait)."""
+    res: int = -1
+    if random.randint(1, 4) == 1:
+        while res == -1:
+            case: int = random.randint(0, 8)
+            if plateau[case] == " ":
+                res = case
+    if res == -1:
+        res = _case_gagnante(plateau, "O")
     if res == -1:
         res = _case_gagnante(plateau, "X")
     if res == -1 and plateau[4] == " ":
@@ -78,17 +73,19 @@ def _partie() -> str:
     plateau: list = [" "] * 9
     fin: str = ""
     while fin == "":
-        _afficher(plateau)
+        afficher_morpion(plateau)
         plateau[_demander_case(plateau)] = "X"
         if _gagnant(plateau) == "X":
             fin = "gagne"
         elif " " not in plateau:
             fin = "egalite"
         else:
-            plateau[_coup_ordi(plateau)] = "O"
+            case_ordi: int = _coup_ordi(plateau)
+            plateau[case_ordi] = "O"
+            print("L'adversaire joue en case " + str(case_ordi + 1) + ".")
             if _gagnant(plateau) == "O":
                 fin = "perdu"
-    _afficher(plateau)
+    afficher_morpion(plateau)
     return fin
 
 

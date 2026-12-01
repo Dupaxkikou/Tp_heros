@@ -1,6 +1,10 @@
+def effacer():
+    print("\033[2J\033[H", end="")
+
 def page1(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
+    effacer()
     print("                  ")
     print(f"{gameState['nom']}, 23h10 : vous arrivez devant le GRAND CASINO ROYAL pour votre premier jour de travail.")
     print("Un jeune RS6 full black ABERRANTTT ffro est garé devant l'entrée. Le directeur est introuvable...")
