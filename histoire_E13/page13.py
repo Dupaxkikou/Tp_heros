@@ -115,5 +115,5 @@ def page13(gameState: dict) -> int:
         res = 14                      # A remplacer par la page suivante voulue
     else:
         print("Vous avez perdu...")
-        res = -1
+        res = 17
     return res
