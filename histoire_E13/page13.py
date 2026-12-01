@@ -87,7 +87,8 @@ def page13(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     print("                  ")
-    print("Un inconnu vous propose une partie de morpion. Vous jouez X et vous commencez.")
+    print("Votre patron a decidé de revoir ses methodes d'embauche.")
+    print("Il vous propose de jouer au morpion contre lui pour savoir si vous etes digne de travailler dans son casino.")
     print("Gagnez pour continuer. Si vous perdez, ou si vous faites deux égalités de suite, c'est fini !")
     input("Appuyez sur Entrée pour commencer... ")
 
