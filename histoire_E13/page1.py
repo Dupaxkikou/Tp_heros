@@ -1,21 +1,4 @@
-def attendre(n=300000):
-    for i in range(n):
-        pass
-
-def effacer():
-    print("\033[2J\033[H", end="")
-
-def ecrire(texte):
-    for lettre in texte:
-        print("_", end="", flush=True)
-        attendre()
-        print("\b \b", end="", flush=True)
-        print(lettre, end="", flush=True)
-        attendre()
-    print()
-
-def effacer():
-    print("\033[2J\033[H", end="")
+from OUTILS.ecriture import ecrire, effacer
 
 def page1(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
