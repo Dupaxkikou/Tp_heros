@@ -1,10 +1,12 @@
 from OUTILS.ecrire import effacer, ecrire
+from ASCII.ascii_casino import ascii_casino 
 
 
 def page14(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     effacer()
+    ascii_casino()
     ecrire("                  ")
     ecrire("Vous entrez enfin dans les salles de jeu du casino")
     ecrire("On te rappelle que tu as 500€ remboursé a la mafia")
