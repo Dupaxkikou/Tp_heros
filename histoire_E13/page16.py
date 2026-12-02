@@ -1,7 +1,14 @@
 def page16(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    print("                  ")
-    print("Page 16 : à écrire.")
+    ecrire("Vous marchez vers la roulette")
+    ecrire(f"Petit rappel : vous avez {gameState['argent']}€ sur vous.")
+    ecrire("Vous vous installez à la table de jeu et vous commencez à jouer.")
+
+    if "malette" in gameState["inventaire"]:
+        res = 31
+    else:
+        res = 20
+
 
     return res
