@@ -3,7 +3,7 @@ import time
 from OUTILS.ecriture import ecrire, effacer
 
 
-def page13(gameState: dict) -> int:
+def page17(gameState: dict) -> int:
     res: int = -1                     # GAME OVER
 
     effacer()
