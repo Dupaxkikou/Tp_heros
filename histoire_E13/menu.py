@@ -8,7 +8,7 @@ def menu() -> dict:
     nom: str = input("Quel est votre nom ? ")
     gameState: dict = {
         "nom": nom,
-        "argent": 0,
+        "argent": 100,
         "reputation": 0,
         "inventaire": [],
     }
