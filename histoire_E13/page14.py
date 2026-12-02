@@ -1,15 +1,15 @@
-from OUTILS.ecrire import effacer
+from OUTILS.ecrire import effacer, ecrire
 
 
 def page14(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     effacer()
-    print("                  ")
-    print("Vous entrez enfin dans les salles de jeu du casino")
-    print("On te rappelle que tu es endetté suite à un pari de 500 euros perdu sur un match de foot,")
-    print("et que tu dois rembourser cette somme à ton ami d'ici 24 heures.")
-    print("Tu dois imperativement gagner de l'argent choisis un jeu de hasard pour tenter de remporter le jackpot.")
+    ecrire("                  ")
+    ecrire("Vous entrez enfin dans les salles de jeu du casino")
+    ecrire("On te rappelle que tu es endetté suite à un pari de 500 euros perdu sur un match de foot,")
+    ecrire("et que tu dois rembourser cette somme à ton ami d'ici 24 heures.")
+    ecrire("Tu dois imperativement gagner de l'argent choisis un jeu de hasard pour tenter de remporter le jackpot.")
     print("1 - La roulette   2 - les lances de dés ")
     choix: str = input("> ")
 
