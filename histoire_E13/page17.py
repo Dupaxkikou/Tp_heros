@@ -1,6 +1,6 @@
 import time
 
-from OUTILS.ecriture import ecrire, effacer
+from OUTILS.ecrire import ecrire, effacer
 
 
 def page17(gameState: dict) -> int:
