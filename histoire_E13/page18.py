@@ -6,7 +6,7 @@ def page18(gameState: dict) -> int:
     ecrire("Vous vous installez à la table de jeu et vous commencez à jouer.")
 
     if "malette" in gameState["inventaire"]:
-        res = 31
+        res = 26
     else:
         res = 20
 
