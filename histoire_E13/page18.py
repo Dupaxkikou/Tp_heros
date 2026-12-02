@@ -10,7 +10,7 @@ def page18(gameState: dict) -> int:
     if "malette" in gameState["inventaire"]:
         res = 26
     else:
-        res = 20
+        res = 22
 
 
     return res
