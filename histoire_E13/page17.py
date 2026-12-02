@@ -14,7 +14,7 @@ def page17(gameState: dict) -> int:
     ecrire("Deux agents de sécurité arrivent et vous raccompagnent vers la sortie.")
     time.sleep(0.2)
     ecrire("Votre badge est désactivé. Vous êtes viré du GRAND CASINO ROYAL.")
-    time.sleep(2)
+    time.sleep(4)
 
     effacer()
     print(r"""
