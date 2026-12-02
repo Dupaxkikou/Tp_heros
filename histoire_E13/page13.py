@@ -112,7 +112,7 @@ def page13(gameState: dict) -> int:
 
     if resultat == "gagne":
         print("Vous avez battu votre adversaire !")
-        res = 14                      # A remplacer par la page suivante voulue
+        res = 19                      # A remplacer par la page suivante voulue
     else:
         print("Vous avez perdu...")
         res = 17
