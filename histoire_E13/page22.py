@@ -2,7 +2,7 @@ from OUTILS.des import lancer_des
 
 def page22(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
-
+    choix: str = ""
     print("                  ")
     lancer_des(gameState)
 
