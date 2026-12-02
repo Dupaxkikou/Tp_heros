@@ -1,3 +1,5 @@
+import random
+
 from ASCII.ascii_discretion import afficher_labyrinthe
 
 # S = départ, E = sortie, # = mur
@@ -20,16 +22,36 @@ LABYRINTHE: list = [
 RAYON: int = 2      # distance à laquelle on voit autour de soi
 
 
-def _voir(vus: list, x: int, y: int) -> None:
+def _varier(labyrinthe: list) -> list:
+    """Une fois sur trois, ouvre 3 murs intérieurs au hasard (des raccourcis).
+    On n'ajoute jamais de mur : la sortie reste toujours atteignable."""
+    nouveau: list = []
+    for ligne in labyrinthe:
+        nouveau.append(ligne)
+
+    if random.randint(1, 3) == 1:
+        ouverts: int = 0
+        while ouverts < 3:
+            y: int = random.randint(1, len(nouveau) - 2)
+            x: int = random.randint(1, len(nouveau[y]) - 2)
+            if nouveau[y][x] == "#":
+                nouveau[y] = nouveau[y][:x] + " " + nouveau[y][x + 1:]
+                ouverts = ouverts + 1
+    return nouveau
+
+
+def _voir(labyrinthe: list, vus: list, x: int, y: int) -> None:
     """Marque comme vues les cases éclairées autour du joueur."""
-    for ligne in range(len(LABYRINTHE)):
-        for colonne in range(len(LABYRINTHE[ligne])):
+    for ligne in range(len(labyrinthe)):
+        for colonne in range(len(labyrinthe[ligne])):
             if (colonne - x) ** 2 + (ligne - y) ** 2 <= RAYON ** 2:
                 vus[ligne][colonne] = True
 
 
 def page11(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+
+    labyrinthe: list = _varier(LABYRINTHE)
 
     print("                  ")
     print("Vous vous levez sans un bruit. Elle dort toujours à côté de vous.")
@@ -49,12 +71,12 @@ def page11(gameState: dict) -> int:
 
     # aucune case n'est vue au début
     vus: list = []
-    for ligne in range(len(LABYRINTHE)):
-        vus.append([False] * len(LABYRINTHE[ligne]))
-    _voir(vus, x, y)
+    for ligne in range(len(labyrinthe)):
+        vus.append([False] * len(labyrinthe[ligne]))
+    _voir(labyrinthe, vus, x, y)
 
-    while LABYRINTHE[y][x] != "E":
-        afficher_labyrinthe(LABYRINTHE, vus, x, y, RAYON, coups, message)
+    while labyrinthe[y][x] != "E":
+        afficher_labyrinthe(labyrinthe, vus, x, y, RAYON, coups, message)
         deplacements: str = input("> ")
         message = "Où aller ? (z, q, s, d)"
 
@@ -70,15 +92,15 @@ def page11(gameState: dict) -> int:
             elif lettre == "d":
                 nouveau_x = x + 1
 
-            if LABYRINTHE[nouveau_y][nouveau_x] == "#":
+            if labyrinthe[nouveau_y][nouveau_x] == "#":
                 message = "Aïe ! Vous heurtez un mur dans le noir..."
-            elif LABYRINTHE[y][x] != "E":
+            elif labyrinthe[y][x] != "E":
                 x = nouveau_x
                 y = nouveau_y
                 coups = coups + 1
-                _voir(vus, x, y)
+                _voir(labyrinthe, vus, x, y)
 
-    afficher_labyrinthe(LABYRINTHE, vus, x, y, RAYON, coups, "La porte ! Vous êtes dehors !")
+    afficher_labyrinthe(labyrinthe, vus, x, y, RAYON, coups, "La porte ! Vous êtes dehors !")
     print()
     print("Vous atteignez la porte et la refermez sans un bruit.")
     print("Direction l'entretien d'embauche !")
