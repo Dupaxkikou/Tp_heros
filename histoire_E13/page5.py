@@ -11,6 +11,7 @@ def page5(gameState: dict) -> int:
     print("Dans la table de chevet tu trouve un papier avec un code dessus, tu le prend et tu le met dans ta poche")
     print("le code est 1911, tu devrais le retenir pour plus tard")
     print("Quand tu as bien retenu le code appuie sur n'importe quelle touche pour t'endormir")
+    gameState["inventaire"].append("code coffre")
     choix: str = input("> ")
 
 

@@ -1,8 +1,37 @@
+from OUTILS.ecrire import ecrire
+
+
 def page19(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
+    code : int = 0
+    essai : int = 3
+
     print("                  ")
+    ecrire("vous faites votre premier jour de travail en tant que croupier au casino.")
+    ecrire("Vous vous installez à la table de lancer de dés et vous commencez à travailler.")
+    ecrire("votre journée se termine enfin et votre chef vous à dit que vous deviez deposer les jeton dans la salle du personnel.")
+    ecrire("Vous vous dirigez vers la salle du personnel ")
+    print("                  ")
+    ecrire("Vous arrivez dans la salle du personnel et vous déposez les jetons.")
     
-    print("Page 19 : à écrire.")
+    if "code coffre" in gameState["inventaire"]:
+        ecrire("avant de partir vous remarquez un gros coffre fort dans la salle du personnel.")
+        ecrire("Vous vous souvenez d'un code que vous avez vu tout à l'heure")
+        ecrire("Essayer de l'ouvrir !!")
+
+        while code != "1911" and essai != 0:
+            code = input("Entrez le code du coffre : ")
+            if code == "1911":
+                ecrire("Le coffre s'ouvre et vous trouvez un sac de 200€ à l'intérieur.")
+                gameState["argent"] += 200
+                res = 23
+            else:
+                essai -= 1
+                ecrire("Le code est incorrect. Veuillez réessayer.")
+     
+    ecrire("Vous finissez votre journée de travail et vous rentrez chez vous.")
+    
+
 
     return res
