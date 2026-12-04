@@ -1,4 +1,4 @@
-from OUTILS.ecrire import ecrire
+from OUTILS.ecrire import ecrire, effacer
 
 
 def page19(gameState: dict) -> int:
@@ -6,6 +6,8 @@ def page19(gameState: dict) -> int:
 
     code : int = 0
     essai : int = 3
+
+    effacer()
 
     print("                  ")
     ecrire("vous faites votre premier jour de travail en tant que croupier au casino.")
