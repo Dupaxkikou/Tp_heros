@@ -92,6 +92,12 @@ def page13(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     print("                  ")
+    print("Vous arrivez devant le bureau du patron : la porte est ouverte, mais il n'est pas encore là.")
+    print("Sur son bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
+    print("Vous remettez tout en place avant qu'il arrive.")
+    input("Appuyez sur Entrée une fois que vous avez retenu le code... ")
+    print("\033[2J\033[H", end="")          # on efface l'écran : le code n'est plus visible
+
     print("Votre patron a decidé de revoir ses methodes d'embauche.")
     print("Il vous propose de jouer au morpion contre lui pour savoir si vous etes digne de travailler dans son casino.")
     print("Gagnez pour continuer. Si vous perdez, ou si vous faites deux égalités de suite, c'est fini !")
