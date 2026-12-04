@@ -1,4 +1,6 @@
 from OUTILS.ecrire import effacer, ecrire
+jaune: str = "\033[1;38;5;220m"   # gras, texte 220
+fin: str = "\033[0m"   # remet le style normal
 
 def page7(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -14,14 +16,14 @@ def page7(gameState: dict) -> int:
 
     if choix == "1":
         print("    ")
-        ecrire("Sur le bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
+        ecrire("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
         input()
         res = 9
     elif choix == "2":
         print("Vous arrivez devant le bureau du patron : la porte est ouverte, mais il n'est pas encore là.")
-        print("Sur son bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
+        ecrire("Sur son bureau, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
         print("Vous remettez tout en place avant qu'il arrive.")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
