@@ -12,7 +12,6 @@ def page5(gameState: dict) -> int:
     print("le code est 1911, tu devrais le retenir pour plus tard")
     print("Quand tu as bien retenu le code appuie sur n'importe quelle touche pour t'endormir")
     choix: str = input("> ")
-    effacer()                         # on efface l'écran : le joueur ne peut plus revoir le code
 
 
     if choix == "":

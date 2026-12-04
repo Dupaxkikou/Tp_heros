@@ -20,7 +20,6 @@ def page7(gameState: dict) -> int:
         print("Sur son bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
         print("Vous remettez tout en place avant qu'il arrive.")
         input("Appuyez sur Entrée une fois que vous avez retenu le code... ")
-        effacer()                     # on efface l'écran : le joueur ne peut plus revoir le code
         res = 13
     else:
         print("Choix innvalide.")
