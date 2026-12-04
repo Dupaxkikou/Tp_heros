@@ -1,3 +1,4 @@
+from OUTILS.ecrire import effacer
 from ASCII.ascii_malette import ascii_malette
 
 def page4(gameState: dict) -> int:
