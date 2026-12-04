@@ -22,7 +22,6 @@ def page7(gameState: dict) -> int:
         print("Vous arrivez devant le bureau du patron : la porte est ouverte, mais il n'est pas encore là.")
         print("Sur son bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
         print("Vous remettez tout en place avant qu'il arrive.")
-        input("Appuyez sur Entrée une fois que vous avez retenu le code... ")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
         res = 13
