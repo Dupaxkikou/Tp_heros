@@ -26,7 +26,7 @@ def page7(gameState: dict) -> int:
         print("Vous arrivez devant le bureau du patron : la porte est ouverte, mais il n'est pas encore là.")
         jaune: str = "\033[1;38;5;220m"   # gras, texte 220
         fin: str = "\033[0m"   # remet le style normal
-    print("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
+        print("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
         print("Vous remettez tout en place avant qu'il arrive.")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
