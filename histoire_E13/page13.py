@@ -113,8 +113,8 @@ def page13(gameState: dict) -> int:
             resultat = partie
 
     if resultat == "gagne":
-        print("Vous avez battu votre adversaire !")
-        res = 19                      # A remplacer par la page suivante voulue
+        print("Bravo ! Vous avez gagné contre votre patron. Il vous embauche en tant que croupier.")
+        res = 19  
     else:
         print("Vous avez perdu...")
         res = 17
