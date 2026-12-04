@@ -17,6 +17,7 @@ def page7(gameState: dict) -> int:
         ecrire("Sur le bureau, un post-it jaune dépasse du sous-main : « Code du coffre : 1911 ».")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
+        input()
         res = 9
     elif choix == "2":
         print("Vous arrivez devant le bureau du patron : la porte est ouverte, mais il n'est pas encore là.")
@@ -24,6 +25,7 @@ def page7(gameState: dict) -> int:
         print("Vous remettez tout en place avant qu'il arrive.")
         gameState["inventaire"].append("code coffre")
         ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
+        input()
         res = 13
     else:
         print("Choix innvalide.")
