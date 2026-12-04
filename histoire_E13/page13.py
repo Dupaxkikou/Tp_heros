@@ -114,6 +114,7 @@ def page13(gameState: dict) -> int:
 
     if resultat == "gagne":
         print("Bravo ! Vous avez gagné contre votre patron. Il vous embauche en tant que croupier.")
+        time.sleep(2)
         res = 19  
     else:
         print("Vous avez perdu...")

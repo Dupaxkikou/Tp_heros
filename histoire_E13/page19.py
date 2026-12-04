@@ -1,5 +1,5 @@
 from OUTILS.ecrire import ecrire, effacer
-
+import time
 
 def page19(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -33,7 +33,7 @@ def page19(gameState: dict) -> int:
                 ecrire("Le code est incorrect. Veuillez réessayer.")
      
     ecrire("Vous finissez votre journée de travail et vous rentrez chez vous.")
-    
+    time.sleep(2)
 
 
     return res
