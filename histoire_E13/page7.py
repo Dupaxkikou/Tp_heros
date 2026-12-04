@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-from OUTILS.ecrire import ecrire,effacer
-=======
-from OUTILS.ecrire import ecrire, effacer
->>>>>>> ed2d93e1e59fdf1aca0bd3a446c25575aa090aaa
+from OUTILS.ecrire import effacer, ecrire
 
 def page7(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
