@@ -7,7 +7,7 @@ def page16(gameState: dict) -> int:
     ecrire(f"Petit rappel : vous avez {gameState['argent']}€ sur vous.")
     ecrire("Vous vous installez à la table de jeu et vous commencez à jouer.")
 
-    if "malette" in gameState["inventaire"]:
+    if "malette de jetons" in gameState["inventaire"]:
         res = 26
     else:
         res = 20

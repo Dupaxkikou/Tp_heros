@@ -7,7 +7,7 @@ def page20(gameState: dict) -> int:
     print("                  ")
     roulette(gameState)
 
-    while choix != "2" or choix != "3" or gameState["argent"] > 0:
+    while res == -2:                  # on reste à la table tant que le joueur n'a pas choisi 2 ou 3
         print("Que faites-vous ?")
         print("1 - Vous continuez à jouer à la roulette   2 - Vous voulez changer de jeu  3 - Vous allez rendre votre argent à la mafia ")
         choix: str = input("> ")
@@ -18,4 +18,6 @@ def page20(gameState: dict) -> int:
             res = 14
         elif choix == "3":
             res = 24
+        else:
+            print("Choix invalide.")
     return res
