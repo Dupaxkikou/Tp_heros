@@ -3,6 +3,7 @@ import time
 
 from ASCII.ascii_cuisson import afficher_simon
 from ASCII.ascii_feu import ascii_feu
+from OUTILS.ecrire import ecrire, effacer
 
 MANCHES: int = 5
 ERREURS_PERMISES: int = 2

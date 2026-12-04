@@ -1,6 +1,7 @@
 import random
 import time
 
+from OUTILS.ecrire import ecrire, effacer
 from ASCII.ascii_morpion import afficher_morpion
 
 # les 8 lignes gagnantes (numéros de cases de 0 à 8)

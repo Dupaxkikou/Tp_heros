@@ -1,5 +1,4 @@
-def effacer():
-    print("\033[2J\033[H", end="")
+from OUTILS.ecrire import ecrire, effacer
 
 def page9(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu

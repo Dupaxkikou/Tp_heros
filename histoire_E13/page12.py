@@ -1,5 +1,5 @@
 import time
-
+from OUTILS.ecrire import ecrire, effacer
 from ASCII.ascii_police import ascii_police
 
 def effacer():

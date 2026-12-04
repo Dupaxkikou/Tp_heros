@@ -1,5 +1,5 @@
 import random
-
+from OUTILS.ecrire import ecrire, effacer
 from ASCII.ascii_discretion import afficher_labyrinthe
 
 # S = départ, E = sortie, # = mur

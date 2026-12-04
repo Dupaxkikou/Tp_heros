@@ -1,5 +1,6 @@
 import time
 
+from OUTILS.ecrire import ecrire, effacer
 from ASCII.ascii_chambre import ascii_chambre
 
 

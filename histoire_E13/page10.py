@@ -1,4 +1,4 @@
-from OUTILS.ecrire import effacer
+from OUTILS.ecrire import ecrire, effacer
 
 
 def page10(gameState: dict) -> int:
