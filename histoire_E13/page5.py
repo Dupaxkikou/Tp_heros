@@ -13,6 +13,8 @@ def page5(gameState: dict) -> int:
     print("Quand tu as bien retenu le code appuie sur n'importe quelle touche pour t'endormir")
     choix: str = input("> ")
 
+    if "code 1911" not in gameState["inventaire"]:
+        gameState["inventaire"].append("code 1911")      # le joueur garde le code en mémoire
 
     if choix == "":
             res = 9
