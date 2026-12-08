@@ -35,7 +35,7 @@ def page27(gameState: dict) -> int:
                 choix = 0
             agent_volé += choix
             gameState['argent'] += int(agent_volé)
-        res = 31
+    res = 31
 
     if agent_volé > 200 :
         ecrire("Tu as volé trop d'argent et tu t'es fait cramer !")
