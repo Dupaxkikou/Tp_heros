@@ -27,13 +27,13 @@ def page19(gameState: dict) -> int:
             if code == "1911":
                 ecrire("Le coffre s'ouvre et vous trouvez un sac de 200€ à l'intérieur.")
                 gameState["argent"] += 200
-                res = 23
             else:
                 essai -= 1
                 ecrire("Le code est incorrect. Veuillez réessayer.")
+                ecrire(f"Il vous reste {essai} essai(s).")
      
     ecrire("Vous finissez votre journée de travail et vous rentrez chez vous.")
     time.sleep(2)
-
+    res = 23
 
     return res
