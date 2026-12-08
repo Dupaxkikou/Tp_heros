@@ -1,5 +1,6 @@
 from OUTILS.ecrire import ecrire, effacer
 from random import randint
+import time
 
 def page27(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -11,8 +12,8 @@ def page27(gameState: dict) -> int:
     ecrire("t'es un mec comme ca en fait")
     ecrire("(En vrai t'as bien choisi )")
     ecrire("Mais bon te fais pas cramer sinon c'est GAME OVERRRRRRRR")
-    ecrire("Donc max 300 euros au total")
-    while agent_volé < 300 or vole == 2 :
+    ecrire("Donc max 200 euros au total")
+    while agent_volé < 200 or vole == 2 :
         print("                  ")
         print(f"=== Jour {jour} ===")        
         print(f"Tu as volé {agent_volé} euros jusqu'à présent")
@@ -34,5 +35,11 @@ def page27(gameState: dict) -> int:
                 choix = 0
             agent_volé += choix
             gameState['argent'] += int(agent_volé)
-    res = 31
+        res = 31
+
+    if agent_volé > 200 :
+        ecrire("Tu as volé trop d'argent et tu t'es fait cramer !")
+        ecrire("GAME OVER")
+        time.sleep(2)
+        res = -1
     return res
