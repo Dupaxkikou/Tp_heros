@@ -12,17 +12,18 @@ def page27(gameState: dict) -> int:
     ecrire("Mais bon te fais pas cramer sinon c'est GAME OVERRRRRRRR")
     ecrire("Donc max 300 euros au total")
     while agent_volé < 300 or choix == 2 :
+        print("                  ")
+        print(f"=== Jour {jour} ===")        
         print(f"Tu as volé {agent_volé} euros jusqu'à présent")
         print(f"Tu as {gameState['argent']} euros sur toi")
-        print(f"=== Jour {jour} ===")
         jour += 1
         if jour == 1 :
-            print("veut tu voler de l'argent ?")
+            print("veut tu encore voler de l'argent ?")
         else :
-            print("Veux tu encore voler de l'argent ?")
+            print("Veux tu voler de l'argent ?")
         print("1 - Oui  2 - Non")
-        choix: int = input("> ")
-        if choix == 1 :
+        vole: int = input("> ")
+        if vole == 1 :
             print("Combien d'argent veux-tu voler ?")
             choix: int = input("> ")
             argent_volé += choix
