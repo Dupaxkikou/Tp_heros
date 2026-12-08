@@ -34,4 +34,5 @@ def page27(gameState: dict) -> int:
                 choix = 0
             agent_volé += choix
             gameState['argent'] += int(agent_volé)
+    res = 31
     return res
