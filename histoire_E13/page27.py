@@ -1,4 +1,5 @@
 from OUTILS.ecrire import ecrire, effacer
+from random import randint
 
 def page27(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -11,7 +12,7 @@ def page27(gameState: dict) -> int:
     ecrire("(En vrai t'as bien choisi )")
     ecrire("Mais bon te fais pas cramer sinon c'est GAME OVERRRRRRRR")
     ecrire("Donc max 300 euros au total")
-    while agent_volé < 300 or choix == 2 :
+    while agent_volé < 300 or vole == 2 :
         print("                  ")
         print(f"=== Jour {jour} ===")        
         print(f"Tu as volé {agent_volé} euros jusqu'à présent")
@@ -22,10 +23,15 @@ def page27(gameState: dict) -> int:
         else :
             print("Veux tu voler de l'argent ?")
         print("1 - Oui  2 - Non")
-        vole: int = input("> ")
+        vole: int = int(input("> "))
         if vole == 1 :
+            caisse: int = randint(20, 100)
+            ecrire(f"Il y a {caisse} euros dans la caisse")
             print("Combien d'argent veux-tu voler ?")
-            choix: int = input("> ")
-            argent_volé += choix
-            gameState['argent'] += int(argent_volé)
+            choix: int = int(input("> "))
+            if choix > caisse :
+                ecrire("Tu ne peux pas voler plus que ce qu'il y a dans la caisse !")
+                choix = 0
+            agent_volé += choix
+            gameState['argent'] += int(agent_volé)
     return res
