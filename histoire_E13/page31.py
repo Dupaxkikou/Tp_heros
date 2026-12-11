@@ -106,5 +106,5 @@ def page13(gameState: dict) -> int:
     print()
     print("Vous atteignez la porte et la refermez sans un bruit.")
     print("Direction l'entretien d'embauche !")
-    res = 13
+    res = 14
     return res
