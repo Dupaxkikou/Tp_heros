@@ -17,7 +17,7 @@ def page24(gameState: dict) -> int:
         elif choix == "2":
             res = 14
         elif choix == "3":
-            res = 24
+            res = 34
         else:
             print("Choix invalide.")
     return res
