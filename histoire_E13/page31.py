@@ -50,7 +50,7 @@ def _voir(labyrinthe: list, vus: list, x: int, y: int) -> None:
                 vus[ligne][colonne] = True
 
 
-def page13(gameState: dict) -> int:
+def page31(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     labyrinthe: list = _varier(LABYRINTHE)
