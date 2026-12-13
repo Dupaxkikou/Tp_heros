@@ -40,8 +40,8 @@ def page34(gameState: dict) -> int:
 
     if reussi:
         print("Vous claquez la porte derrière vous, en sécurité !")
-        res = 35                      # A remplacer par la page suivante voulue
+        res = 35                     
     else:
         print("Ils vous rattrapent...")
-        res = -1                      # GAME OVER (ou une autre page de ton choix)
+        res = -1                     
     return res

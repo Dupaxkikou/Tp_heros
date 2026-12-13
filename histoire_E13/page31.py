@@ -56,9 +56,9 @@ def page31(gameState: dict) -> int:
     labyrinthe: list = _varier(LABYRINTHE)
 
     print("                  ")
-    print("Vous vous levez sans un bruit. Elle dort toujours à côté de vous.")
-    print("Mais il fait nuit noire et vous ne connaissez pas du tout cet endroit...")
-    print("Trouvez la sortie à tâtons : vous ne voyez que quelques cases autour de vous.")
+    print(f"T'as maintenant {gameState['argent']} euros sur toi.")
+    print("Tu arrives devant la porte arrière du casino, mais il est fermé !")
+    print("Tu dois passer par les couloirs de l'hotel derrière pour entrer par la porte principaple.")
     print()
     print("Déplacez-vous avec  z = haut   s = bas   q = gauche   d = droite")
     print("Vous pouvez en taper plusieurs d'un coup, par exemple : zzdd")
@@ -102,9 +102,9 @@ def page31(gameState: dict) -> int:
                 coups = coups + 1
                 _voir(labyrinthe, vus, x, y)
 
-    afficher_labyrinthe(labyrinthe, vus, x, y, RAYON, coups, "La porte ! Vous êtes dehors !")
+    afficher_labyrinthe(labyrinthe, vus, x, y, RAYON, coups, "Vous avez trouvé l'entrée !")
     print()
-    print("Vous atteignez la porte et la refermez sans un bruit.")
-    print("Direction l'entretien d'embauche !")
+    print("Vous avez mis " + str(coups) + " coups pour trouver l'entrée du casino.")
+    print("Vous entrez dans le casino et vous vous dirigez vers la salle de jeux.")
     res = 14
     return res
