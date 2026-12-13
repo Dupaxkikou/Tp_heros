@@ -26,7 +26,7 @@ def page19(gameState: dict) -> int:
             code = input("Entrez le code du coffre : ")
             if code == "1911":
                 ecrire("Le coffre s'ouvre et vous trouvez un sac de 100€ à l'intérieur.")
-                gameState["argent"] += 100
+                gameState["inventaire"].append("malette de jetons")
             else:
                 essai -= 1
                 ecrire("Le code est incorrect. Veuillez réessayer.")
