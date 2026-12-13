@@ -22,7 +22,7 @@ def page26(gameState: dict) -> int:
     choix: str = input("> ")
     if choix == "1":
         ecrire("Tu as choisi la pilule rouge. Tu rends la mallette et tu es libéré.")
-        res = 14
+        res = 28
     elif choix == "2":
         ecrire("Tu as choisi la pilule bleue. Tu dois jouer à un jeu de hasard pour tenter de garder la mallette.")
         ecrire("Voici votre duel : vous allez tirez une carte dans un jeu de 52 cartes. Si vous tirez une carte rouge, vous gardez la mallette. Si vous tirez une carte noire, vous perdez tout.")
@@ -35,7 +35,7 @@ def page26(gameState: dict) -> int:
             res = 14
         else :
             ecrire("pas de chance tu a tiré une carte noir")
-            res = -1
+            res = 32
 
     else:
         ecrire("Choisis 1 ou 2 !")
