@@ -21,17 +21,16 @@ def page26(gameState: dict) -> int:
     print("2 - Pilule bleue")
     choix: str = input("> ")
     if choix == "1":
-        ecrire("Tu as choisi la pilule rouge. Tu rends la mallette et tu es libéré. Mais tu as tout perdu meme tes vetements.")
-
-        res = 28
+        ecrire("Tu as choisi la pilule rouge. Tu rends la mallette et tu es libéré.")
+        res = 14
     elif choix == "2":
         ecrire("Tu as choisi la pilule bleue. Tu dois jouer à un jeu de hasard pour tenter de garder la mallette.")
         ecrire("Voici votre duel : vous allez tirez une carte dans un jeu de 52 cartes. Si vous tirez une carte rouge, vous gardez la mallette. Si vous tirez une carte noire, vous perdez tout.")
         ecrire("Choisi un nombre entre 1 et 52 :")
         input (">")
-        carte : list = paquet[random.randint(1,52)]
+        carte : list = paquet[random.randint(0,51)]
         ecrire(f"tu as tiré un {carte[0]} de {carte[1]}")
-        if carte[1] == "Coeur" or "Carreau" :
+        if carte[1] == "Coeur" or carte[1]=="Carreau" :
             ecrire("Bravo vous pouvez gardez la mallette")
             res = 14
         else :
@@ -42,4 +41,5 @@ def page26(gameState: dict) -> int:
         ecrire("Choisis 1 ou 2 !")
         res = 26
 
+    gameState["inventaire"].append("mafia_passé")
     return res

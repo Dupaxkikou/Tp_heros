@@ -5,7 +5,7 @@ def page16(gameState: dict) -> int:
 
 
 
-    if "malette de jetons" in gameState["inventaire"]:
+    if "malette de jetons" in gameState["inventaire"] and "mafia_passé" not in gameState["inventaire"]:
         res = 26
     else:
         res = 20
