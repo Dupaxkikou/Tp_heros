@@ -9,7 +9,7 @@ def page24(gameState: dict) -> int:
     compté : int = 0
     argent_a_rendre = 500
     if "pret" in gameState["inventaire"] :
-        argent_a_rendre += 600
+        argent_a_rendre += 100
         if "pret2" in gameState["inventaire"] :
             argent_a_rendre +=100
     if argent == 0 :
@@ -47,11 +47,11 @@ def page24(gameState: dict) -> int:
                 compté+=1
                 print (compté)    
         if gameState["argent"] < argent_a_rendre : 
-            ecrire ("T'as pas assez nullos reviens me voir quand t'auras mes tales")    
-            gameState["argent"]-=argent_a_rendre
+            ecrire ("T'as pas assez nullos reviens me voir quand t'auras mes tales")     
             res = 14
         else :
             ecrire("c'est bon ta dette est payée")
+            gameState["argent"]-=argent_a_rendre
             res = 34
 
     
