@@ -5,8 +5,43 @@ def page24(gameState: dict) -> int:
 
     ecrire("Ca y est, tu es devant la mafia,")
     ecrire("elle compte ton argent")
-    for i in range gameState{argent} :
-        
+    argent : int = gameState[argent]
+    compté : int = 0
+    if argent == 0 :
+        if "pret" in gameState[inventaire]:
+            if "pret2" in gameState :
+                ecrire("T'AS ENCORE PERDU TOUT TON ARGENT ???")
+                ecrire("Cette fois ca va mal se passer pour tout")
+                res = -1
+            else :
+                ecrire("T'AS ENCORE PERDU TOUT TON ARGENT ???")
+                ecrire("je te laisse encore une derniere chance de te refaire ")
+                ecrire("je te prete 100 euros mais tu dervas me les rendre en plus des 500 en plus des 100")        
+                gameState[inventaire].append("pret2")
+                res = 14
+        else:
+            ecrire("T'as perdu tout ton argent ???")
+            ecrire("Je vais etre gentil je vais te laisser une chance")
+            ecrire("je te prete 100 euros mais tu dervas me les rendre en plus des 500")
+            gameState[inventaire].append("pret")
+            res = 14
+    else :    
+        while argent != 0 :
+            if argent > 99 :
+                argent-= 100
+                compté+=100
+                print (compté)
+            elif argent > 9 :
+                argent-=10
+                compté+=10
+                print(compté)
+            elif argent > 0 :
+                argent-=1
+                compté+=1
+                print (compté)    
+        if argent < 500 : 
+            ecrire ("T'as pas assez nullos reviens me voir quand t'auras mes tales")    
+            res = 14
     
     
     return res
