@@ -1,5 +1,6 @@
 from OUTILS.ecrire import ecrire
 import random
+from ASCII.ascii_carte import ascii_carte
 
 def page26(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -29,6 +30,7 @@ def page26(gameState: dict) -> int:
         ecrire("Choisi un nombre entre 1 et 52 :")
         input (">")
         carte : list = paquet[random.randint(0,51)]
+        ascii_carte([carte[0], carte[1]])
         ecrire(f"tu as tiré un {carte[0]} de {carte[1]}")
         if carte[1] == "Coeur" or carte[1]=="Carreau" :
             ecrire("Bravo vous pouvez gardez la mallette")
