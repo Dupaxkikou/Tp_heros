@@ -14,18 +14,18 @@ def page30(gameState: dict) -> int:
             paquet.append((carte, couleur))
     
     ecrire("Tu as choisi la pilule bleue. Tu dois jouer à un jeu de hasard pour tenter de garder la mallette.")
-    ecrire("Voici votre duel : vous allez tirez une carte dans un jeu de 52 cartes. Si vous tirez une carte rouge, vous gardez la mallette. Si vous tirez une carte noire, vous perdez tout.")
-    ecrire("Choisi un nombre entre 1 et 52 :")
+    ecrire("Voici votre duel : vous allez tirer une carte dans un jeu de 52 cartes. Si vous tirez une carte rouge, vous gardez la mallette. Si vous tirez une carte noire, vous perdez tout.")
+    ecrire("Choisissez un nombre entre 1 et 52 :")
     input (">")
     carte : list = paquet[random.randint(0,51)]
     ascii_carte([carte[0], carte[1]])
     ecrire(f"tu as tiré un {carte[0]} de {carte[1]}")
     if carte[1] == "Coeur" or carte[1]=="Carreau" :
-        ecrire("Bravo vous pouvez gardez le contenu de la malette qui est de 200 euros")
+        ecrire("Bravo vous pouvez garder le contenu de la mallette qui est de 200 euros")
         gameState["argent"] += 200
-        ecrire(f"Vous avez maintenant {gameState["argent"]}")
+        ecrire(f"Vous avez maintenant {gameState['argent']}€")
         res = 14
     else :
-        ecrire("pas de chance tu a tiré une carte noir")
+        ecrire("pas de chance tu as tiré une carte noire")
         res = 32
     return res
