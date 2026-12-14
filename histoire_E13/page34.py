@@ -40,8 +40,9 @@ def page34(gameState: dict) -> int:
 
     if reussi:
         print("Vous claquez la porte derrière vous, en sécurité !")
-        res = 35                     
+        res = 40                    
     else:
         print("Ils vous rattrapent...")
-        res = -1                     
+        res = 35
     return res
+
