@@ -24,8 +24,10 @@ def page30(gameState: dict) -> int:
         ecrire("Bravo vous pouvez garder le contenu de la mallette qui est de 200 euros")
         gameState["argent"] += 200
         ecrire(f"Vous avez maintenant {gameState['argent']}€")
+        input("Appuie sur entrée pour continuer")
         res = 14
     else :
         ecrire("pas de chance tu as tiré une carte noire")
         res = 32
+        input("Entrée pour avancer")
     return res
