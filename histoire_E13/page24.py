@@ -12,7 +12,7 @@ def page24(gameState: dict) -> int:
         argent_a_rendre += 100
         if "pret2" in gameState["inventaire"] :
             argent_a_rendre +=100
-    if argent == 0 :
+    if argent < 1 :
         if "pret" in gameState["inventaire"]:
             if "pret2" in gameState["inventaire"] :
                 ecrire("T'AS ENCORE PERDU TOUT TON ARGENT ???")
