@@ -9,7 +9,7 @@ def page25(gameState: dict) -> int:
     ecrire("Cest con l'IMAMI aurait été mieux avec le 1")
     ecrire("l'histoire est moins drôle si tu restes honnête donc recommence et tape 1")
     print("t'auras pas le choix c'est une boucle infernale")
-    print("appuie sur ta touche préférée")
+    print("appuie sur ta touche entrée")
     input()
     res = 23
     return res
