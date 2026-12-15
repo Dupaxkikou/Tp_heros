@@ -1,11 +1,61 @@
-from OUTILS.ecrire import ecrire, effacer
+
 
 def page35(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     effacer()
     ecrire("T'es une sou-sou, il t'as rattrapé !")
-    ecrire()
-    
+    ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
+    ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
+    ecrire("Ce malotru (prénommé Igor et ancien agent du KGB) te propose donc une roulette russe")
+    print("Igor pose un revolver sur la table. Une seule balle dans le barillet.")
+    print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
+    input("Appuyez sur Entrée pour commencer... ")
 
+    balle: int = random.randint(1, 6)     # position de la balle (1 à 6)
+    position: int = 1                     # emplacement actuel du barillet
+    tour: str = "joueur"
+    fin: bool = False
+
+    while not fin:
+        if tour == "joueur":
+            print()
+            print("C'est à vous. Emplacement " + str(position) + "/6.")
+            choix: str = ""
+            while choix != "1" and choix != "2":
+                choix = input("1 - Tirer   2 - Faire tourner le barillet puis tirer > ")
+
+            if choix == "2":
+                print("Vous faites tourner le barillet...")
+                time.sleep(1)
+                balle = random.randint(1, 6)
+                position = random.randint(1, 6)
+
+            print("Vous appuyez sur la détente...")
+            time.sleep(2)
+            if random.randint(1, 6) == 1:
+                print("BANG !")
+                res = -1                  # GAME OVER
+                fin = True
+            else:
+                print("Clic. Vous êtes sauf.")
+                position = position + 1
+                if position == 7:
+                    position = 1
+                tour = "adversaire"
+        else:
+            print()
+            print("L'adversaire prend le revolver...")
+            time.sleep(2)
+            if random.randint(1, 6) == 1:
+                print("BANG ! Il s'effondre. Vous avez gagné !")
+                res = 40               
+                fin = True
+            else:
+                print("Clic. Il est sauf.")
+                position = position + 1
+                if position == 7:
+                    position = 1
+                tour = "joueur"
     return res
+
