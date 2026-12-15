@@ -9,7 +9,7 @@ def page26(gameState: dict) -> int:
     print("Ils ont remarque que tu as leur mallette et ils veulent te la prendre !")
     print("Le chef du gang te propose un dilemme : te rendre la mallette ou affronter les conséquences.")
     print("")
-    ecrire("Sois tu prends la pilule rouge et tu me rends la mallette. Et tout ce que tu possèdes")
+    ecrire("Sois tu prends la pilule rouge et tu me rends la mallette. Et je te prend la moitié de ton argent")
     ecrire("Sois tu prends la pilule bleue et tu dois jouer à un jeu de hasard pour tenter de la garder.")
     print("1 - Pilule rouge")
     print("2 - Pilule bleue")
