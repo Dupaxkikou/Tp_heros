@@ -1,4 +1,5 @@
 from OUTILS.ecrire import ecrire, effacer
+import time
 
 def page24(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -34,6 +35,7 @@ def page24(gameState: dict) -> int:
             res = 14
     else :    
         while argent >= 1 :
+            time(0.5)
             if argent > 99 :
                 argent-= 100
                 compté+=100
