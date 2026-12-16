@@ -7,7 +7,7 @@ def page40(gameState: dict) -> int:
     ecrire("                  ")
     ecrire("Oupsi, il est mort, mais blc c'était un méchant. Tu conserves donc ton argent : il te reste " + str(gameState["argent"]) + "€ ! ")
     ecrire("Tu peux finir le jeu avec ton argent, ou bien tu es vraiment courageux.")
-    print("1. Finir le jeu avec ton argent  2. T'as des BALLS ENORME et tu refais une roulette russeS")
+    print("1. Finir le jeu avec ton argent  2. Tu as des BALLS ENORME et tu refais une roulette russe")
 
     choix: str = input("> ")
 

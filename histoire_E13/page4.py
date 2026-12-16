@@ -8,9 +8,9 @@ def page4(gameState: dict) -> int:
     print("                  ")
     ascii_mallette()
     ecrire("Vous vous approchez des vestiaires du personnel")
-    ecrire("Vous trouvez une malette étrange")
+    ecrire("Vous trouvez une mallette étrange")
     print("Que faites-vous ?")
-    print("1 - Vous volez la malette    2 - Vous passez votre chemin et vous allez directement à votre l'entretien d'embauche")
+    print("1 - Vous volez la mallette    2 - Vous passez votre chemin et vous allez directement à votre entretien d'embauche")
     choix: str = input("> ")
 
     if choix == "1":
@@ -19,6 +19,6 @@ def page4(gameState: dict) -> int:
     elif choix == "2":
         res = 13
     else:
-        print("Choix innvalide.")
+        print("Choix invalide.")
         res = 4
-    return res
+    return res

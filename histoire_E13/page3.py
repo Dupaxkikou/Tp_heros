@@ -5,11 +5,11 @@ def page3(gameState: dict) -> int:
     effacer()
 
     print("                  ")
-    ecrire("Vous entrez dans le casino. Un receptionniste vous acceuillle avec un grand sourire")
+    ecrire("Vous entrez dans le casino. Un réceptionniste vous accueille avec un grand sourire")
     ecrire(f"Monsieur {gameState['nom']} ! Votre suite love roooooom  est prête")
     ecrire( "Il vous prend visiblement pour un riche client...")
     ecrire("Que faites-vous ?")
-    print("1 - Jouer le jeu et profiter de la suite   2 - Lui expliquer qu'il y a confusion et que vous êtes juste le nv employé")
+    print("1 - Jouer le jeu et profiter de la suite   2 - Lui expliquer qu'il y a confusion et que vous êtes juste le nouvel employé")
     choix: str = input("> ")
 
     if choix == "1":

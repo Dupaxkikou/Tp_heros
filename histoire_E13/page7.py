@@ -7,10 +7,10 @@ def page7(gameState: dict) -> int:
     effacer()
     print("                  ")
     ecrire("En tant qu'honnête citoyen, vous décidez de vous rendre à votre entretien d'embauche.")
-    ecrire("Le chemin jusqu'au bureau est siiiiiiiiiiiiiiiiiiii longgg")
-    ecrire("TIENS, une porte ouverte qui mène à une suite")
+    ecrire("Le chemin jusqu'au bureau est si long")
+    ecrire("TIENS, une porte ouverte qui mène à une suite.")
     ecrire("Que faites-vous ?")
-    print("1 - Vous tapez une petite sieste en bien   2 - Vous passez votre chemin et vous allez directement à votre l'entretien d'embauche")
+    print("1 - Vous tapez une petite sieste en bien   2 - Vous passez votre chemin et vous allez directement à votre entretien d'embauche")
     choix: str = input("> ")
 
     if choix == "1":
@@ -19,7 +19,7 @@ def page7(gameState: dict) -> int:
         fin: str = "\033[0m"   # remet le style normal
         ecrire("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
         gameState["inventaire"].append("code coffre")
-        ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
+        ecrire("Appuyez sur Entrée une fois que vous avez retenu le code...")
         input()
         res = 9
     elif choix == "2":
@@ -29,10 +29,10 @@ def page7(gameState: dict) -> int:
         ecrire("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")
         ecrire("Vous remettez tout en place avant qu'il arrive.")
         gameState["inventaire"].append("code coffre")
-        ecrire("Appuyer sur entrée une fois que vous avez retenu le code...")
+        ecrire("Appuyez sur Entrée une fois que vous avez retenu le code...")
         input()
         res = 13
     else:
-        print("Choix innvalide.")
+        print("Choix invalide.")
         res = 7
     return res
