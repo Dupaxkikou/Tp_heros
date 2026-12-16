@@ -20,7 +20,7 @@ def page34(gameState: dict) -> int:
     reussi: bool = False
     essais: int = 0
     while not reussi and essais < 3:
-        input("Appuie sur entrée ")
+        input("Appuie sur entrée pour lancer le jeu")
         essais = essais + 1
         print()
         ecrire("Essai " + str(essais) + "/3 - À TON ESPACE ! (puis Entrée)")

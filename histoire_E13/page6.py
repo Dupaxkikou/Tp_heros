@@ -14,7 +14,7 @@ def page6(gameState: dict) -> int:
     print("                  ")
     ecrire("Vous mettez les raviolis dans une casserole. Mais quelle était la recette déjà ?")
     ecrire("Attention : si vous vous trompez trop, vous risquez de mettre le feu à toute la cuisine !")
-    ecrire()
+    print("")
     ecrire("Quatre ingrédients vont s'allumer les uns après les autres :")
     ecrire("  1 = EAU    2 = SEL    3 = RAVIOLIS    4 = GAZ")
     ecrire("Retenez l'ordre, puis tapez-le avec les chiffres (par exemple 3124) et validez avec Entrée.")
