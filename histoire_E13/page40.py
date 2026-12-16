@@ -14,6 +14,8 @@ def page40(gameState: dict) -> int:
     if choix == "1":
         res = 41
     elif choix == "2":
+        if "balls énormes" not in gameState["inventaire"]:
+            gameState["inventaire"].append("balls énormes")
         res = 35
     else:
         print("Choix invalide.")

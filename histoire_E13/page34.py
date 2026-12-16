@@ -40,8 +40,8 @@ def page34(gameState: dict) -> int:
 
     if reussi:
         ecrire("Vous claquez la porte derrière vous, en sécurité !")
-        input("Appuyer sur entrée pour continuer ")
-        res = 40
+        input("Appuyez sur Entrée pour continuer... ")
+        res = 37
     else:
         ecrire("Ils vous rattrapent...")
         res = 35

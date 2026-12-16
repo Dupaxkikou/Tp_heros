@@ -7,12 +7,19 @@ def page35(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     effacer()
-    ecrire("T'es une sou-sou, il t'as rattrapé !")
-    ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
-    ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
-    ecrire("Ce malotru (prénommé Igor, Igor d'hossegor et ancien agent du KGB) te propose donc une roulette russe")
+    if "balls énormes" in gameState["inventaire"]:
+        adversaire: str = "Hector"
+        ecrire("Vous n'avez pas fini de faire parler de vous...")
+        ecrire("Hector d'Hossegor, le frère d'Igor, vous attend de pied ferme.")
+        ecrire("<<Vous avez tué mon frère. Vous allez le payer, à la roulette russe.>>")
+    else:
+        adversaire: str = "Igor"
+        ecrire("T'es une sou-sou, il t'as rattrapé !")
+        ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
+        ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
+        ecrire("Ce malotru (prénommé Igor, Igor d'hossegor et ancien agent du KGB) te propose donc une roulette russe")
     print()
-    print("Igor pose un revolver sur la table. Une seule balle dans le barillet.")
+    print(adversaire + " pose un revolver sur la table. Une seule balle dans le barillet.")
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
 
