@@ -1,11 +1,10 @@
 from OUTILS.ecrire import ecrire, effacer
 import time
 
-OBJECTIF: int = 30        # nombre d'espaces à taper
-DELAI: int = 6            # secondes pour y arriver
-
 def page34(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+    OBJECTIF: int = 30                # nombre d'espaces à taper
+    DELAI: int = 6                    # secondes pour y arriver
 
     effacer()
     ecrire("Fier comme un coq, tu ressors du casino")

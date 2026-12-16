@@ -1,5 +1,3 @@
-jaune: str = "\033[1;38;5;220m"   # gras, texte 220
-fin: str = "\033[0m"   # remet le style normal
 from OUTILS.ecrire import effacer, ecrire
 
 
