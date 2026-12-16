@@ -37,7 +37,7 @@ def page35(gameState: dict) -> int:
             time.sleep(2)
             if random.randint(1, 6) == 1:
                 print("BANG !")
-                res = -1                  # GAME OVER
+                res = 39                  # GAME OVER
                 fin = True
             else:
                 print("Clic. Vous êtes sauf.")
