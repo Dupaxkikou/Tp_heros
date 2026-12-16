@@ -1,5 +1,6 @@
 from OUTILS.ecrire import ecrire, effacer
 from ASCII.ascii_victoire import ascii_victoire
+import time
 
 def page41(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
