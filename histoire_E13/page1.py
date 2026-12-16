@@ -4,7 +4,7 @@ from ASCII.ascii_portrait2 import ascii_portrait2
 from ASCII.ascii_gameover import fg, bg, RESET, couleurs_disponibles
 from ASCII.ascii_portrait import PALETTE as PALETTE1, IMAGE as IMAGE1
 from ASCII.ascii_portrait2 import PALETTE as PALETTE2, IMAGE as IMAGE2
-from ASCII.ascii_portrait3 import ascii_portrait3
+
 
 
 def ligne_image(palette: list, image: list, y: int) -> str:
@@ -29,7 +29,6 @@ def page1(gameState: dict) -> int:
 
     effacer()
     ascii_duo()
-    ascii_portrait3()
     print("                  ")
     ecrire(f"{gameState['nom']}, 23h10 : vous arrivez devant le GRAND CASINO ROYAL pour votre premier jour de travail.")
     ecrire("Un jeune RS6 full black ABERRANTTT ffro est garé devant l'entrée. Le directeur est introuvable...")
