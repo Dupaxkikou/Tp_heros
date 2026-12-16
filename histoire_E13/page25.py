@@ -10,5 +10,9 @@ def page25(gameState: dict) -> int:
     ecrire("l'histoire est moins drôle si tu restes honnête donc recommence et tape 1")
     ecrire("t'auras pas le choix c'est une boucle infernale")
     input("appuie sur ta touche entrée pour continuer")
-    res = 23
+    gameState["inventaire"].append("honnête")
+    if gameState["inventaire"].count("honnête") >= 3:
+        res = 38                          # fin secrète : l'honnête homme
+    else:
+        res = 23
     return res

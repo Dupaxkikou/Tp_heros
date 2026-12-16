@@ -23,9 +23,9 @@ def page37(gameState: dict) -> int:
     ecrire("Vous retenez votre souffle...")
     if int(choix) == mauvaise:
         ecrire("La porte s'ouvre. Ils fouillent la pièce, ouvrent la cachette... et vous trouvent.")
-        ecrire("Cette fois, vous ne pourrez pas leur échapper.")
+        ecrire("Un sac sur la tête, vous êtes emmené de force : Igor veut régler ça lui même.")
         input("Appuyez sur Entrée pour continuer... ")
-        res = -1                          # GAME OVER
+        res = 36
     else:
         ecrire("Ils fouillent la pièce, jurent dans une langue étrangère... puis repartent.")
         ecrire("Vous êtes sauvé. Cette fois, c'est vraiment terminé.")

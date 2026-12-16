@@ -20,7 +20,7 @@ def page26(gameState: dict) -> int:
         gameState["inventaire"].append("mafia_passé")
         
     elif choix == "2":
-        res = 30
+        res = 29
         gameState["inventaire"].append("mafia_passé")
     else:
         ecrire("Choisis 1 ou 2 !")

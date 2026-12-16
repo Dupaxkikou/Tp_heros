@@ -11,6 +11,6 @@ def page32(gameState: dict) -> int:
     if "malette de jetons" in gameState["inventaire"]:
         gameState["inventaire"].remove("malette de jetons")
     input("Appuyez sur Entrée pour continuer... ")
-    res = 14
+    res = 33
 
     return res
