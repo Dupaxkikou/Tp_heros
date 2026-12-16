@@ -5,12 +5,11 @@ from ASCII.ascii_cuisson import afficher_simon
 from ASCII.ascii_feu import ascii_feu
 from OUTILS.ecrire import ecrire, effacer
 
-MANCHES: int = 5
-ERREURS_PERMISES: int = 2
-
-
 def page6(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+
+    MANCHES: int = 5
+    ERREURS_PERMISES: int = 2
 
     print("                  ")
     print("Vous mettez les raviolis dans une casserole. Mais quelle était la recette déjà ?")
