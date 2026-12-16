@@ -1,4 +1,4 @@
-from ecrire import ecrire, effacer
+from OUTILS.ecrire import ecrire, effacer
 import random
 import time
 
