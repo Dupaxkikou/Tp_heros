@@ -2,7 +2,7 @@
 from OUTILS.ecrire import ecrire, effacer
 import random
 import time
-
+from ASCII.ascii_mort import ascii_mort
 
 
 def page39(gameState: dict) -> int:
@@ -11,6 +11,7 @@ def page39(gameState: dict) -> int:
 
     effacer()
     ecrire("                  ")
+    ascii_mort()
     ecrire("Tout devient noir. Une silhouette en capuche apparaît devant vous : la Mort.")
     ecrire("« Tu as perdu, " + gameState["nom"] + ". Mais je suis d'humeur joueuse. »")
     ecrire("« Je te laisse une dernière chance : un lancer de pièce. »")
