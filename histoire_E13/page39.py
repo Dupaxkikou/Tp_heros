@@ -30,7 +30,7 @@ def page39(gameState: dict) -> int:
         res = -1                      # GAME OVER
     else:
         ecrire("PILE !")
-        ecrire("La Mort soupire. « Retourne d'où tu viens. Repars au casino, là où tout a commencé »")
+        ecrire("La Mort soupire. « Je te laisse revenir avant la roulette russe. »")
         time.sleep(2)
-        res = 14
+        res = 35
     return res

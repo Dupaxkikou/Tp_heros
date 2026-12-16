@@ -11,6 +11,7 @@ def page35(gameState: dict) -> int:
     ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
     ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
     ecrire("Ce malotru (prénommé Igor, Igor d'hossegor et ancien agent du KGB) te propose donc une roulette russe")
+    print()
     print("Igor pose un revolver sur la table. Une seule balle dans le barillet.")
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
