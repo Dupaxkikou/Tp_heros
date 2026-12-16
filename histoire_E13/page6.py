@@ -20,7 +20,7 @@ def page6(gameState: dict) -> int:
     ecrire("Retenez l'ordre, puis tapez-le avec les chiffres (par exemple 3124) et validez avec Entrée.")
     print(f"Il y a {MANCHES} manches et la recette s'allonge à chaque fois.")
     print(f"À la {ERREURS_PERMISES + 1}e erreur, la cuisine prend feu !")
-    ecrire("Appuyez sur Entrée pour commencer... ")
+    input("Appuyez sur Entrée pour commencer... ")
     print("\033[2J", end="")
 
     manche: int = 1

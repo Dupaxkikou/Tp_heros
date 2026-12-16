@@ -14,7 +14,7 @@ def page35(gameState: dict) -> int:
         ecrire("<<Vous avez tué mon frère. Vous allez le payer, à la roulette russe.>>")
     else:
         adversaire: str = "Igor"
-        ecrire("T'es une sou-sou, il t'a rattrapé !")
+        ecrire("T'es une sou-sou")
         ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
         ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
         ecrire("Ce malotru (prénommé Igor, Igor d'Hossegor et ancien agent du KGB) te propose donc une roulette russe")

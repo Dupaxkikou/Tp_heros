@@ -8,7 +8,7 @@ def page25(gameState: dict) -> int:
     ecrire("Tu as choisi de rester honnête, bien ouej")
     ecrire("Cest con l'IMAMI aurait été mieux avec le 1")
     ecrire("l'histoire est moins drôle si tu restes honnête donc recommence et tape 1")
-    ecrire("t'auras pas le choix c'est une boucle infernale")
+    ecrire("t'auras pas le choix c'est une boucle infernale mais essaye toujours")
     input("Appuie sur Entrée pour continuer")
     gameState["inventaire"].append("honnête")
     if gameState["inventaire"].count("honnête") >= 3:

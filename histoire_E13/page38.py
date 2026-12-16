@@ -12,6 +12,6 @@ def page38(gameState: dict) -> int:
     print()
     ecrire("FIN SECRÈTE : L'HONNÊTE HOMME")
     input("Appuyez sur Entrée pour terminer... ")
-    res = -1
+    res = 0
 
     return res
