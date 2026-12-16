@@ -17,12 +17,14 @@ def page26(gameState: dict) -> int:
     if choix == "1":
         ecrire("Tu as choisi la pilule rouge. Tu rends la mallette et tu es libéré.")
         res = 28
+        gameState["inventaire"].append("mafia_passé")
+        
     elif choix == "2":
         res = 30
-
+        gameState["inventaire"].append("mafia_passé")
     else:
         ecrire("Choisis 1 ou 2 !")
         res = 26
 
-    gameState["inventaire"].append("mafia_passé")
+    
     return res

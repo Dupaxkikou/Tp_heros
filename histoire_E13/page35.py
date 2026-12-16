@@ -14,28 +14,26 @@ def page35(gameState: dict) -> int:
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
 
-    balle: int = random.randint(1, 6)     # position de la balle (1 à 6)
-    position: int = 1                     # emplacement actuel du barillet
+    position: int = random(1,6)                   # emplacement actuel du barillet
     tour: str = "joueur"
     fin: bool = False
 
     while not fin:
-        if tour == "joueur":
-            print()
-            print("C'est à vous. Emplacement " + str(position) + "/6.")
+        if tour == "joueur":            #tour du joueur
+            print("")
+            print("=== C'est à vous. ===")
             choix: str = ""
             while choix != "1" and choix != "2":
-                choix = input("1 - Tirer   2 - Faire tourner le barillet puis tirer > ")
-
+                print("1 - Tirer   2 - Faire tourner le barillet puis tirer")
+                choix = input(">")
             if choix == "2":
                 print("Vous faites tourner le barillet...")
                 time.sleep(1)
-                balle = random.randint(1, 6)
                 position = random.randint(1, 6)
 
             print("Vous appuyez sur la détente...")
             time.sleep(2)
-            if random.randint(1, 6) == 1:
+            if random.randint(1, 6) == position:
                 print("BANG !")
 
                 res = 39                  # GAME OVER
@@ -47,11 +45,11 @@ def page35(gameState: dict) -> int:
                 if position == 7:
                     position = 1
                 tour = "adversaire"
-        else:
-            print()
-            print("L'adversaire prend le revolver...")
+        else:                   #tour de l'adversaire
+            print("")
+            print("=== L'adversaire prend le revolver et tourne le barillet. ===")
             time.sleep(2)
-            if random.randint(1, 6) == 1:
+            if random.randint(1, 6) == position :
                 print("BANG ! Il s'effondre. Vous avez gagné !")
                 res = 40               
                 fin = True
