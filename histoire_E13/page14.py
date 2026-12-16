@@ -9,9 +9,7 @@ def page14(gameState: dict) -> int:
     ascii_casino()
     ecrire("                  ")
     ecrire("Vous entrez enfin dans les salles de jeu du casino")
-    ecrire("On te rappelle que tu as 500€ à ")
-    "" \
-    "" rembourser a la mafia")
+    ecrire("On te rappelle que tu as 500€ à rembourser a la mafia")
     ecrire("Tu dois imperativement gagner de l'argent choisis un jeu de hasard pour tenter de remporter le jackpot.")
     print("1 - La roulette   2 - les lances de dés   3 - Les machines à sous")
     choix: str = input("> ")
