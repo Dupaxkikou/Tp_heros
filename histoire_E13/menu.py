@@ -1,7 +1,10 @@
+from OUTILS.ecrire import ecrire, effacer
+
 
 def menu() -> dict:
     """Création du personnage : retourne le dictionnaire gameState."""
-    print("=== CRÉATION DU PERSONNAGE ===")
+    effacer()
+    ecrire("=== CRÉATION DU PERSONNAGE ===")
     nom: str = input("Quel est votre nom ? ")
     gameState: dict = {
         "nom": nom,
