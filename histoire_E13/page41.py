@@ -10,5 +10,6 @@ def page41(gameState: dict) -> int:
 
     ascii_victoire(gameState["nom"])
     time.sleep(3)
+    res = 1
 
     return res

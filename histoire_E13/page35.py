@@ -14,7 +14,7 @@ def page35(gameState: dict) -> int:
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
 
-    position: int = random(1,6)                   # emplacement actuel du barillet
+    position: int = random.randint(1,6)            # emplacement actuel du barillet
     tour: str = "joueur"
     fin: bool = False
 
