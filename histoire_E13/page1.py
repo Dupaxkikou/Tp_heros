@@ -4,7 +4,7 @@ from ASCII.ascii_portrait2 import ascii_portrait2
 from ASCII.ascii_gameover import fg, bg, RESET, couleurs_disponibles
 from ASCII.ascii_portrait import PALETTE as PALETTE1, IMAGE as IMAGE1
 from ASCII.ascii_portrait2 import PALETTE as PALETTE2, IMAGE as IMAGE2
-from ASCII.ascii_malette import ascii_mallette
+
 
 
 def ligne_image(palette: list, image: list, y: int) -> str:
@@ -27,7 +27,6 @@ def ascii_duo() -> None:
 def page1(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    ascii_mallette()
     effacer()
     ascii_duo()
     print("                  ")

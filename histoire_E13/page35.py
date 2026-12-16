@@ -9,7 +9,7 @@ def page35(gameState: dict) -> int:
     ecrire("T'es une sou-sou, il t'as rattrapé !")
     ecrire("<<Hey l'ami, donne tout ton flouz (qui dit ça même) >>")
     ecrire("t'es quand même pas tombé si bas donc tu dis <<NON slp>>")
-    ecrire("Ce malotru (prénommé Igor et ancien agent du KGB) te propose donc une roulette russe")
+    ecrire("Ce malotru (prénommé Igor, Igor d'hossegor et ancien agent du KGB) te propose donc une roulette russe")
     print("Igor pose un revolver sur la table. Une seule balle dans le barillet.")
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
@@ -37,7 +37,7 @@ def page35(gameState: dict) -> int:
             time.sleep(2)
             if random.randint(1, 6) == 1:
                 print("BANG !")
-                res = -1                  # GAME OVER
+                res = 39
                 fin = True
             else:
                 print("Clic. Vous êtes sauf.")
