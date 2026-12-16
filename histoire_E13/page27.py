@@ -25,7 +25,7 @@ def page27(gameState: dict) -> int:
         vole = input("> ").strip()
 
         if vole == "1":
-            caisse: int = randint(20, 100)
+            caisse: int = random.randint(20, 100)
             ecrire(f"Il y a {caisse} euros dans la caisse.")
             choix_texte: str = input("Combien d'argent veux-tu voler ? ").strip()
 

@@ -1,13 +1,13 @@
-def attendre(n=300000):
+def attendre(n: int = 300000) -> None:
     for i in range(n):
         pass
 
 
-def effacer():
+def effacer() -> None:
     print("\033[2J\033[H", end="")
 
 
-def ecrire(texte):
+def ecrire(texte: str) -> None:
     for lettre in texte:
         print("_", end="", flush=True)      # la petite barre
         attendre(200000)
@@ -17,4 +17,3 @@ def ecrire(texte):
         if lettre == ".":
             attendre(1000000)               # pause plus longue après un point
     print()
-
