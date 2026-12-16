@@ -1,5 +1,5 @@
 from OUTILS.ecrire import ecrire, effacer
-from random import randint
+import random
 import time
 
 
