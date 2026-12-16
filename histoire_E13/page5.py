@@ -8,9 +8,9 @@ def page5(gameState: dict) -> int:
 
     effacer()
     print("         ")
-    ecrire("tu rentre dans ta suite ")
-    ecrire("tu va dans la chambre pour faire un dodo avant ton entretient")
-    ecrire("Dans la table de chevet tu trouve un papier avec un code dessus, tu le prend et tu le met dans ta poche")
+    ecrire("tu rentres dans ta suite ")
+    ecrire("tu vas dans la chambre pour faire un dodo avant ton entretien")
+    ecrire("Sur la table de chevet tu trouves un papier avec un code dessus, tu le prends et tu le mets dans ta poche")
     jaune: str = "\033[1;38;5;220m"   # gras, texte 220
     fin: str = "\033[0m"   # remet le style normal
     print("Sur la table de chevet, un post-it jaune dépasse : « " + jaune + "Code du coffre : 1911" + fin + " ».")

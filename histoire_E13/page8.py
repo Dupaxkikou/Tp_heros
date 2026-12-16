@@ -5,7 +5,7 @@ def page8(gameState: dict) -> int:
 
     effacer()
     print("Que faites-vous ?")
-    print("1 - Vous partez en courant     2 - Vous vous mettez a la recherche d'un extincteur")
+    print("1 - Vous partez en courant     2 - Vous vous mettez à la recherche d'un extincteur")
     choix: str = input("> ")
 
     if choix == "1":

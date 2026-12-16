@@ -12,9 +12,9 @@ def page34(gameState: dict) -> int:
     ecrire("Habitant loin dans Vice city, la marche est coriace (flemme de prendre un taxi")
 
     ecrire("tu rentres, mais t'entends des pas derrière toi...")
-    ecrire("Quelqu'un te suit ! Il s'agirait du Christ Cosmique (jspr tas la ref) ")
+    ecrire("Quelqu'un te suit ! Il s'agit du Christ Cosmique (jspr tas la ref) ")
     ecrire("")
-    ecrire("Tapes le plus d'ESPACES possible puis appuyes sur Entrée.")
+    ecrire("Tape le plus d'ESPACES possible puis appuie sur Entrée.")
     ecrire("Il en faut " + str(OBJECTIF) + " en moins de " + str(DELAI) + " secondes !")
 
     reussi: bool = False

@@ -5,10 +5,10 @@ def page9(gameState: dict) -> int:
 
     effacer()
     print("                  ")
-    ecrire("Tu a dormis pendant 1h")
-    ecrire("En te reveillant tu vois une femme en train de dormir sur le lit en string ficelle Victoria Secret à côté de toi")
+    ecrire("Tu as dormi pendant 1h")
+    ecrire("En te réveillant tu vois une femme en train de dormir sur le lit en string ficelle Victoria's Secret à côté de toi")
     print("Que fais-tu ?")
-    print("1 - Tu passes pas par 4 chemin et tu proposes une collab avec elle   2 - tu sors discretement de la chambre pour aller a ton entretien")
+    print("1 - Tu passes pas par 4 chemins et tu proposes une collab avec elle   2 - tu sors discrètement de la chambre pour aller à ton entretien")
     choix: str = input("> ")
 
     if choix == "1":
