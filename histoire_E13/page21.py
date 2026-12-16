@@ -1,6 +1,7 @@
 from OUTILS.ecrire import ecrire, effacer
 import random
-import time
+
+from ASCII.ascii_machine import animer_machine, ecran_resultat_machine
 
 
 def page21(gameState: dict) -> int:
@@ -8,6 +9,7 @@ def page21(gameState: dict) -> int:
     choix: str = ""
     symboles: list = ["7", "BAR", "CERISE", "CITRON"]
     mise: int = 10
+    deja_joue: bool = False
 
     effacer()
     print("                  ")
@@ -21,6 +23,8 @@ def page21(gameState: dict) -> int:
 
     while res == -2:                  # on reste à la machine tant que le joueur n'a pas choisi 2 ou 3
         print("Que faites-vous ?")
+        if deja_joue and gameState["argent"] >= mise:
+            print("(Entrée : relancer la machine)")
         if gameState["argent"] >= mise:
             print("1 - Vous lancez la machine (10€)   2 - Vous voulez changer de jeu  3 - Vous allez rembourser la mafia")
         else:
@@ -29,6 +33,8 @@ def page21(gameState: dict) -> int:
             print(gris + "1 - Vous lancez la machine (10€)" + fin + "   2 - Vous voulez changer de jeu  3 - Vous allez rembourser la mafia")
 
         choix = input("> ")           # la saisie avant de tester le choix
+        if choix == "" and deja_joue:
+            choix = "1"               # Entrée seule : on relance la machine
 
         if choix == "2":
             res = 14
@@ -43,20 +49,14 @@ def page21(gameState: dict) -> int:
             rouleau1: str = random.choice(symboles)
             rouleau2: str = random.choice(symboles)
             rouleau3: str = random.choice(symboles)
-            print("Les rouleaux tournent...")
-            time.sleep(1)
-            print("[ " + rouleau1 + " ]", end="", flush=True)
-            time.sleep(0.7)
-            print("[ " + rouleau2 + " ]", end="", flush=True)
-            time.sleep(0.7)
-            print("[ " + rouleau3 + " ]")
+            animer_machine(rouleau1, rouleau2, rouleau3)
+            gain_net: int = -mise
             if rouleau1 == rouleau2 and rouleau2 == rouleau3:
-                print("JACKPOT ! Vous gagnez 60€ !")
+                gain_net = 50
                 gameState["argent"] += 60
             elif rouleau1 == rouleau2 or rouleau2 == rouleau3 or rouleau1 == rouleau3:
-                print("Deux symboles identiques : vous récupérez votre mise.")
+                gain_net = 0
                 gameState["argent"] += mise
-            else:
-                print("Perdu...")
-            print(f"Il vous reste {gameState['argent']}€.")
+            ecran_resultat_machine(rouleau1, rouleau2, rouleau3, gain_net, mise, gameState["argent"])
+            deja_joue = True
     return res
