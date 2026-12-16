@@ -6,6 +6,7 @@ from ASCII.ascii_portrait import PALETTE as PALETTE1, IMAGE as IMAGE1
 from ASCII.ascii_portrait2 import PALETTE as PALETTE2, IMAGE as IMAGE2
 
 
+
 def ligne_image(palette: list, image: list, y: int) -> str:
     ligne = ""
     for x in range(len(image[y])):

@@ -1,10 +1,13 @@
+
 from OUTILS.ecrire import ecrire, effacer
 import random
 import time
 
 
+
 def page39(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
+
 
     effacer()
     ecrire("                  ")
@@ -13,6 +16,7 @@ def page39(gameState: dict) -> int:
     ecrire("« Je te laisse une dernière chance : un lancer de pièce. »")
     ecrire("« Face, tu meurs. Pile, tu repars. »")
     input("Appuyez sur Entrée pour lancer la pièce... ")
+
 
     ecrire("La pièce tourne dans les airs...")
     time.sleep(3)
