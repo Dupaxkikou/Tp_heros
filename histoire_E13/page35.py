@@ -1,6 +1,7 @@
 import time
 from OUTILS.ecrire import ecrire,effacer
 import random
+from ASCII.ascii_portrait import ascii_portrait
 
 def page35(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -53,6 +54,8 @@ def page35(gameState: dict) -> int:
                 print("BANG ! Il s'effondre. Vous avez gagné !")
                 res = 40               
                 fin = True
+                ascii_portrait()
+                time.sleep(2)
             else:
                 print("Clic. Il est sauf.")
                 position = position + 1
