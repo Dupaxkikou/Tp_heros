@@ -29,7 +29,7 @@ def page1(gameState: dict) -> int:
 
     effacer()
     ascii_duo()
-    ascii_portrait3
+    ascii_portrait3()
     print("                  ")
     ecrire(f"{gameState['nom']}, 23h10 : vous arrivez devant le GRAND CASINO ROYAL pour votre premier jour de travail.")
     ecrire("Un jeune RS6 full black ABERRANTTT ffro est garé devant l'entrée. Le directeur est introuvable...")
