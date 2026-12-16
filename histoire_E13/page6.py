@@ -12,15 +12,15 @@ def page6(gameState: dict) -> int:
     ERREURS_PERMISES: int = 2
 
     print("                  ")
-    print("Vous mettez les raviolis dans une casserole. Mais quelle était la recette déjà ?")
-    print("Attention : si vous vous trompez trop, vous risquez de mettre le feu à toute la cuisine !")
-    print()
-    print("Quatre ingrédients vont s'allumer les uns après les autres :")
-    print("  1 = EAU    2 = SEL    3 = RAVIOLIS    4 = GAZ")
-    print("Retenez l'ordre, puis tapez-le avec les chiffres (par exemple 3124) et validez avec Entrée.")
-    print(f"Il y a {MANCHES} manches et la recette s'allonge à chaque fois.")
-    print(f"À la {ERREURS_PERMISES + 1}e erreur, la cuisine prend feu !")
-    input("Appuyez sur Entrée pour commencer... ")
+    ecrire("Vous mettez les raviolis dans une casserole. Mais quelle était la recette déjà ?")
+    ecrire("Attention : si vous vous trompez trop, vous risquez de mettre le feu à toute la cuisine !")
+    ecrire()
+    ecrire("Quatre ingrédients vont s'allumer les uns après les autres :")
+    ecrire("  1 = EAU    2 = SEL    3 = RAVIOLIS    4 = GAZ")
+    ecrire("Retenez l'ordre, puis tapez-le avec les chiffres (par exemple 3124) et validez avec Entrée.")
+    ecrire(f"Il y a {MANCHES} manches et la recette s'allonge à chaque fois.")
+    ecrire(f"À la {ERREURS_PERMISES + 1}e erreur, la cuisine prend feu !")
+    ecrire("Appuyez sur Entrée pour commencer... ")
     print("\033[2J", end="")
 
     manche: int = 1
@@ -55,11 +55,11 @@ def page6(gameState: dict) -> int:
     print("\033[2J\033[H", end="")
 
     if erreurs <= ERREURS_PERMISES:
-        print("Vous avez bien mangé. Vous vous dirigez maintenant vers l'entretien.")
+        ecrire("Vous avez bien mangé. Vous vous dirigez maintenant vers l'entretien.")
         gameState["reputation"] = gameState["reputation"] + 5
         res = 4
     else:
         ascii_feu()
-        print("Les raviolis brûlent et la cuisine prend feu !")
+        ecrire("Les raviolis brûlent et la cuisine prend feu !")
         res = 8
     return res

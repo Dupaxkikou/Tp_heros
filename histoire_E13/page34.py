@@ -16,34 +16,34 @@ def page34(gameState: dict) -> int:
     ecrire("")
     ecrire("Tapes le plus d'ESPACES possible puis appuyes sur Entrée.")
     ecrire("Il en faut " + str(OBJECTIF) + " en moins de " + str(DELAI) + " secondes !")
-    input("Appuyes sur Entrée pour commencer... ")
 
     reussi: bool = False
     essais: int = 0
     while not reussi and essais < 3:
+        input("Appuie sur entrée ")
         essais = essais + 1
         print()
-        print("Essai " + str(essais) + "/3 - À TON ESPACE ! (puis Entrée)")
+        ecrire("Essai " + str(essais) + "/3 - À TON ESPACE ! (puis Entrée)")
         debut: float = time.time()
         saisie: str = input("> ")
         duree: float = time.time() - debut
 
         espaces: int = saisie.count(" ")
-        print("Tu as tapé " + str(espaces) + " espaces en " + str(round(duree, 1)) + " secondes.")
+        ecrire("Tu as tapé " + str(espaces) + " espaces en " + str(round(duree, 1)) + " secondes.")
 
         if espaces >= OBJECTIF and duree <= DELAI:
             reussi = True
         elif duree > DELAI:
-            print("Trop lent ! Ils se rapprochent...")
+            ecrire("Trop lent ! Ils se rapprochent...")
         else:
-            print("Pas assez d'espaces ! Ils se rapprochent...")
+            ecrire("Pas assez d'espaces ! Ils se rapprochent...")
 
     if reussi:
-        print("Vous claquez la porte derrière vous, en sécurité !")
+        ecrire("Vous claquez la porte derrière vous, en sécurité !")
         input("Appuyer sur entrée pour continuer ")
         res = 40
     else:
-        print("Ils vous rattrapent...")
+        ecrire("Ils vous rattrapent...")
         res = 35
     return res
 

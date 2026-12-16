@@ -29,7 +29,7 @@ def page35(gameState: dict) -> int:
                 print("1 - Tirer   2 - Faire tourner le barillet puis tirer")
                 choix = input(">")
             if choix == "2":
-                print("Vous faites tourner le barillet...")
+                ecrire("Vous faites tourner le barillet...")
                 time.sleep(1)
                 position = random.randint(1, 6)
 
@@ -42,7 +42,7 @@ def page35(gameState: dict) -> int:
 
                 fin = True
             else:
-                print("Clic. Vous êtes sauf.")
+                ecrire("Clic. Vous êtes sauf.")
                 position = position + 1
                 if position == 7:
                     position = 1
@@ -52,13 +52,13 @@ def page35(gameState: dict) -> int:
             print("=== L'adversaire prend le revolver et tourne le barillet. ===")
             time.sleep(2)
             if random.randint(1, 6) == position :
-                print("BANG ! Il s'effondre. Vous avez gagné !")
+                ecrire("BANG ! Il s'effondre. Vous avez gagné !")
                 res = 40               
                 fin = True
                 ascii_portrait()
                 time.sleep(2)
             else:
-                print("Clic. Il est sauf.")
+                ecrire("Clic. Il est sauf.")
                 position = position + 1
                 if position == 7:
                     position = 1

@@ -17,11 +17,11 @@ def page27(gameState: dict) -> int:
 
     while argent_vole <= 200 and vole != "2":
         print()
-        print(f"=== Jour {jour} ===")
-        print(f"Tu as volé {argent_vole} euros jusqu'à présent.")
-        print(f"Tu as {gameState['argent']} euros sur toi.")
-        print("Veux-tu voler de l'argent ?")
-        print("1 - Oui  2 - Non")
+        ecrire(f"=== Jour {jour} ===")
+        ecrire(f"Tu as volé {argent_vole} euros jusqu'à présent.")
+        ecrire(f"Tu as {gameState['argent']} euros sur toi.")
+        ecrire("Veux-tu voler de l'argent ?")
+        ecrire("1 - Oui  2 - Non")
         vole = input("> ").strip()
 
         if vole == "1":

@@ -93,9 +93,9 @@ def page13(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
     print("                  ")
-    print("Votre patron a decidé de revoir ses methodes d'embauche.")
-    print("Il vous propose de jouer au morpion contre lui pour savoir si vous etes digne de travailler dans son casino.")
-    print("Gagnez pour continuer. Si vous perdez, ou si vous faites deux égalités de suite, c'est fini !")
+    ecrire("Votre patron a decidé de revoir ses methodes d'embauche.")
+    ecrire("Il vous propose de jouer au morpion contre lui pour savoir si vous etes digne de travailler dans son casino.")
+    ecrire("Gagnez pour continuer. Si vous perdez, ou si vous faites deux égalités de suite, c'est fini !")
     input("Appuyez sur Entrée pour commencer... ")
 
     egalites: int = 0
@@ -114,10 +114,10 @@ def page13(gameState: dict) -> int:
             resultat = partie
 
     if resultat == "gagne":
-        print("Bravo ! Vous avez gagné contre votre patron. Il vous embauche en tant que croupier.")
+        ecrire("Bravo ! Vous avez gagné contre votre patron. Il vous embauche en tant que croupier.")
         time.sleep(2)
         res = 19  
     else:
-        print("Vous avez perdu...")
+        ecrire("Vous avez perdu...")
         res = 17
     return res

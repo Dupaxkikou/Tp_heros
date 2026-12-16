@@ -5,9 +5,9 @@ def page26(gameState: dict) -> int:
     
 
     print("                  ")
-    print("Tu t'es fait enlever par un gang de la mafia de la cité scientifique.")
-    print("Ils ont remarque que tu as leur mallette et ils veulent te la prendre !")
-    print("Le chef du gang te propose un dilemme : te rendre la mallette ou affronter les conséquences.")
+    ecrire("Tu t'es fait enlever par un gang de la mafia de la cité scientifique.")
+    ecrire("Ils ont remarque que tu as leur mallette et ils veulent te la prendre !")
+    ecrire("Le chef du gang te propose un dilemme : te rendre la mallette ou affronter les conséquences.")
     print("")
     ecrire("Sois tu prends la pilule rouge et tu me rends la mallette. Et je te prend la moitié de ton argent")
     ecrire("Sois tu prends la pilule bleue et tu dois jouer à un jeu de hasard pour tenter de la garder.")

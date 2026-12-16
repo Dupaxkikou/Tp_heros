@@ -1,5 +1,5 @@
 from OUTILS.labyrinthe import jouer_labyrinthe
-
+from OUTILS.ecrire import ecrire,effacer
 
 def page31(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
@@ -24,16 +24,16 @@ def page31(gameState: dict) -> int:
     ]
 
     print("                  ")
-    print(f"T'as maintenant {gameState['argent']} euros sur toi.")
-    print("Tu arrives devant la porte arrière du casino, mais il est fermé !")
-    print("Tu dois passer par les couloirs de l'hotel derrière pour entrer par la porte principaple.")
+    ecrire(f"T'as maintenant {gameState['argent']} euros sur toi.")
+    ecrire("Tu arrives devant la porte arrière du casino, mais il est fermé !")
+    ecrire("Tu dois passer par les couloirs de l'hotel derrière pour entrer par la porte principaple.")
     print()
-    print("Déplacez-vous avec  z = haut   s = bas   q = gauche   d = droite")
-    print("Vous pouvez en taper plusieurs d'un coup, par exemple : zzdd")
+    ecrire("Déplacez-vous avec  z = haut   s = bas   q = gauche   d = droite")
+    ecrire("Vous pouvez en taper plusieurs d'un coup, par exemple : zzdd")
     input("Appuyez sur Entrée pour commencer... ")
     coups: int = jouer_labyrinthe(plan, "Vous avez trouvé l'entrée !")
     print()
-    print("Vous avez mis " + str(coups) + " coups pour trouver l'entrée du casino.")
-    print("Vous entrez dans le casino et vous vous dirigez vers la salle de jeux.")
+    ecrire("Vous avez mis " + str(coups) + " coups pour trouver l'entrée du casino.")
+    ecrire("Vous entrez dans le casino et vous vous dirigez vers la salle de jeux.")
     res = 14
     return res
