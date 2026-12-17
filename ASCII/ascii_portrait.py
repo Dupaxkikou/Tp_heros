@@ -1,11 +1,3 @@
-"""
-ascii_portrait3 : portrait en pixel art (couleurs 24 bits), dans le même style que le GAME OVER.
-Un homme livide, les yeux en croix, vient de perdre à la roulette russe.
-
-Chaque caractère de IMAGE est l'indice d'une couleur de PALETTE (0 à 9, puis a à z).
-Deux lignes de pixels sont dessinées dans une seule ligne du terminal avec le caractère "▀".
-"""
-
 from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
 
 PALETTE = [
@@ -84,7 +76,6 @@ IMAGE = [
 
 
 def ascii_portrait() -> None:
-    """Affiche le portrait (ou une phrase simple si le terminal n'a pas les couleurs)."""
     if not couleurs_disponibles():
         print("Un homme livide, les yeux écarquillés, vient de perdre à la roulette russe.")
     else:
@@ -99,4 +90,4 @@ def ascii_portrait() -> None:
 
 
 if __name__ == "__main__":
-    ascii_portrait()   # pour tester l'image seule : python ASCII/ascii_portrait3.py
+    ascii_portrait()

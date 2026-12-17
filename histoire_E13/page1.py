@@ -17,7 +17,7 @@ def page1(gameState: dict) -> int:
         res = 2
     else:
         print("Choix invalide.")
-        res = 1               # on reste sur cette page
+        res = 1
 
     return res
 

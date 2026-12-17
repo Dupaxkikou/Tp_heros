@@ -1,11 +1,3 @@
-"""
-ascii_mallette : la mallette de jetons en pixel art (couleurs 24 bits).
-Dans le même style que le GAME OVER, la Mort et les portraits.
-
-Chaque caractère de IMAGE est l'indice d'une couleur de PALETTE.
-Deux lignes de pixels sont dessinées dans une seule ligne du terminal avec le caractère "▀".
-"""
-
 from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
 
 PALETTE = [
@@ -66,7 +58,6 @@ IMAGE = [
 
 
 def ascii_mallette() -> None:
-    """Affiche la mallette (ou un dessin simple si le terminal n'a pas les couleurs)."""
     if not couleurs_disponibles():
         print(r"""
                  ______________
@@ -95,4 +86,4 @@ def ascii_mallette() -> None:
 
 
 if __name__ == "__main__":
-    ascii_mallette()   # pour tester le dessin seul : python -m ASCII.ascii_mallette
+    ascii_mallette()

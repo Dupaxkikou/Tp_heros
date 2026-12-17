@@ -1,19 +1,3 @@
-"""
-ascii_machine : une machine à sous néon en pixel art + écran de résultat.
-
-Deux fonctions à utiliser :
-    animer_machine(r1, r2, r3)
-        le levier s'abaisse, les trois rouleaux tournent puis s'arrêtent un par un
-        sur les symboles r1, r2, r3 ("7", "BAR", "CERISE" ou "CITRON").
-    ecran_resultat_machine(r1, r2, r3, gain_net, mise, argent)
-        écran JACKPOT (confettis), REMBOURSÉ ou PERDU, avec les gains en chiffres géants.
-
-Nécessite un terminal qui gère les couleurs ANSI 24 bits d'au moins 61 colonnes
-sur 20 lignes. Sinon (IDLE, Thonny...), une version texte simple est affichée.
-
-Même technique que la roulette et les dés : deux pixels par caractère "▀".
-"""
-
 import math
 import random
 import time
@@ -26,17 +10,16 @@ from ASCII.ascii_roulette import (BLANC, CYAN, FOND, OR, ROSE, animer_ecran, des
 
 
 LARGEUR: int = 61
-HAUTEUR: int = 36            # en pixels : 2 pixels par ligne de terminal
+HAUTEUR: int = 36
 NOMS: list = ["7", "BAR", "CERISE", "CITRON"]
 VIOLET: tuple = (90, 30, 140)
 FENETRE: tuple = (245, 240, 225)
-DEPART_X: list = [14, 26, 38]      # colonne de départ de chaque rouleau (10 pixels de large)
+DEPART_X: list = [14, 26, 38]
 
 STYLES["rembourse"] = {"banniere": "R E M B O U R S É", "degrade": [(255, 170, 60), (200, 60, 40)],
                        "haut": (255, 180, 70), "bas": (200, 80, 50), "ombre": (70, 25, 12),
                        "confettis": False}
 
-# Symboles : 10 x 10 pixels
 COULEURS_SYMBOLES: dict = {
     "R": (225, 30, 50), "G": (50, 170, 60), "W": (255, 255, 255), "Y": (255, 225, 50),
     "O": (255, 200, 60), "D": (170, 110, 20), "a": (130, 235, 250), "b": (40, 205, 225),
@@ -44,27 +27,18 @@ COULEURS_SYMBOLES: dict = {
 }
 
 SYMBOLES: list = [
-    # 7
     ["RRRRRRRRR.", "RWWWWWWRR.", ".......RR.", "......RR..", ".....RR...",
      "....RR....", "...RR.....", "...RR.....", "...rr.....", "...rr....."],
-    # BAR
     ["..........", "aaaaaaaaaa", "bbbbbbbbbb", "cccccccccc", "..........",
      "aaaaaaaaaa", "bbbbbbbbbb", "cccccccccc", "..........", ".........."],
-    # CERISE
     ["......GG..", ".....G.G..", "....G..G..", "...G....G.", "..RR...RRR",
      ".RRRR.RRRR", ".RWRR.RWRR", ".RRRR.RRRR", "..rr...rr.", ".........."],
-    # CITRON
     ["..........", "...YYYYY..", ".YYYYYYYY.", "YYWWYYYYYY", "YYWYYYYYYY",
      "YYYYYYYYYY", ".YYYYYYYY.", "..yyyyyy..", "...yyyy...", ".........."],
 ]
 
 
-# ----------------------------------------------------------------------------
-# Le décor et la machine
-# ----------------------------------------------------------------------------
-
 def construire_fond() -> list:
-    """Image du fond : ciel étoilé."""
     hasard = random.Random(7)
     image = []
     for y in range(HAUTEUR):
@@ -85,7 +59,6 @@ FOND_IMAGE: list = construire_fond()
 
 
 def dessiner_corps(image: list) -> None:
-    """Corps rouge de la machine avec liseré doré."""
     for y in range(1, 36):
         for x in range(8, 53):
             coin = (x in (8, 52) and y in (1, 35)) or (x in (9, 51) and y in (1, 35)) \
@@ -100,7 +73,6 @@ def dessiner_corps(image: list) -> None:
 
 
 def dessiner_lumieres(image: list, i: int, lueur: bool) -> None:
-    """Bandeau lumineux au-dessus des rouleaux."""
     for y in range(4, 7):
         for x in range(12, 50):
             image[y][x] = (40, 10, 60)
@@ -117,7 +89,6 @@ def dessiner_lumieres(image: list, i: int, lueur: bool) -> None:
 
 
 def couleur_rouleau(u: int, y: int, decalage: float) -> tuple:
-    """Couleur du pixel (colonne u du rouleau, ligne y) quand la bande est décalée."""
     s = int(math.floor(y - 13 + decalage))
     v = s % 12
     couleur = FENETRE
@@ -133,7 +104,6 @@ def couleur_rouleau(u: int, y: int, decalage: float) -> tuple:
 
 
 def dessiner_rouleaux(image: list, decalages: list) -> None:
-    """Fenêtre des trois rouleaux."""
     for y in range(9, 27):
         for x in range(12, 50):
             if y in (9, 26) or x in (12, 49):
@@ -144,7 +114,6 @@ def dessiner_rouleaux(image: list, decalages: list) -> None:
         for y in range(11, 25):
             for u in range(10):
                 image[y][DEPART_X[k] + u] = couleur_rouleau(u, y, decalages[k])
-    # flèches de la ligne gagnante
     for y in (17, 18):
         image[y][10] = OR
         image[y][11] = OR
@@ -153,7 +122,6 @@ def dessiner_rouleaux(image: list, decalages: list) -> None:
 
 
 def dessiner_levier(image: list, levier: float) -> None:
-    """Levier sur le côté (levier = 0 : en haut, 1 : tiré vers le bas)."""
     bille = 8 + 12 * levier
     for y in range(int(bille), 28):
         image[y][56] = (190, 190, 200)
@@ -168,7 +136,6 @@ def dessiner_levier(image: list, levier: float) -> None:
 
 
 def dessiner_bac(image: list, pieces: bool) -> None:
-    """Bac à pièces sous les rouleaux."""
     for x in range(18, 44):
         image[28][x] = (240, 190, 60)
         for y in range(29, 34):
@@ -185,7 +152,6 @@ def dessiner_bac(image: list, pieces: bool) -> None:
 
 
 def image_machine(decalages: list, levier: float, i: int, lueur: bool, pieces: bool) -> list:
-    """Image complète : fond, machine, rouleaux, levier."""
     image = []
     for ligne in FOND_IMAGE:
         image.append(list(ligne))
@@ -198,16 +164,10 @@ def image_machine(decalages: list, levier: float, i: int, lueur: bool, pieces: b
 
 
 def afficher_image_machine(image: list, titre: str, pied: str) -> None:
-    """Redessine tout l'écran : titre, machine, pied de page."""
     print("\033[H" + "\n".join([titre] + lignes_image(image) + [pied]))
 
 
-# ----------------------------------------------------------------------------
-# Animation
-# ----------------------------------------------------------------------------
-
 def animation_couleur(r1: str, r2: str, r3: str) -> None:
-    """Le levier s'abaisse, les rouleaux tournent et s'arrêtent un par un."""
     titre = ligne_degrade("★  M A C H I N E   À   S O U S  ★", LARGEUR, [ROSE, CYAN])
     finales = [NOMS.index(r1) * 12, NOMS.index(r2) * 12, NOMS.index(r3) * 12]
     durees = [16, 23, 30]
@@ -231,7 +191,6 @@ def animation_couleur(r1: str, r2: str, r3: str) -> None:
         afficher_image_machine(image, titre, pied)
         time.sleep(0.04)
 
-    # la machine s'illumine
     pied = ligne_composee([("[ " + r1 + " ]  [ " + r2 + " ]  [ " + r3 + " ]", OR, FOND)], LARGEUR)
     gagne = (r1 == r2 and r2 == r3)
     for j in range(6):
@@ -241,7 +200,6 @@ def animation_couleur(r1: str, r2: str, r3: str) -> None:
 
 
 def animation_simple(r1: str, r2: str, r3: str) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     print()
     print("Les rouleaux tournent...")
     time.sleep(1)
@@ -253,19 +211,13 @@ def animation_simple(r1: str, r2: str, r3: str) -> None:
 
 
 def animer_machine(r1: str, r2: str, r3: str) -> None:
-    """Anime la machine à sous : les rouleaux s'arrêtent sur r1, r2 et r3."""
     if couleurs_disponibles():
         animation_couleur(r1, r2, r3)
     else:
         animation_simple(r1, r2, r3)
 
 
-# ----------------------------------------------------------------------------
-# Écran de résultat
-# ----------------------------------------------------------------------------
-
 def issue_machine(r1: str, r2: str, r3: str) -> str:
-    """Retourne jackpot, rembourse ou perdu."""
     res = "perdu"
     if r1 == r2 and r2 == r3:
         res = "jackpot"
@@ -276,7 +228,6 @@ def issue_machine(r1: str, r2: str, r3: str) -> str:
 
 def construire_ecran_machine(r1: str, r2: str, r3: str, gain_net: float, mise: int,
                              argent: float) -> list:
-    """Construit la grille de l'écran de résultat (même mise en page que la roulette)."""
     genre = issue_machine(r1, r2, r3)
     style = STYLES[genre]
     grille = grille_vide()
@@ -300,7 +251,6 @@ def construire_ecran_machine(r1: str, r2: str, r3: str, gain_net: float, mise: i
 
 
 def resultat_simple(r1: str, r2: str, r3: str, gain_net: float, mise: int) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     genre = issue_machine(r1, r2, r3)
     if genre == "jackpot":
         print("JACKPOT ! Vous gagnez " + f"{gain_net:g}" + "€ de bénéfice !")
@@ -312,7 +262,6 @@ def resultat_simple(r1: str, r2: str, r3: str, gain_net: float, mise: int) -> No
 
 def ecran_resultat_machine(r1: str, r2: str, r3: str, gain_net: float, mise: int,
                            argent: float) -> None:
-    """Affiche l'écran de résultat de la machine (jackpot, remboursé ou perdu)."""
     if couleurs_disponibles():
         animer_ecran(construire_ecran_machine(r1, r2, r3, gain_net, mise, argent),
                      issue_machine(r1, r2, r3))

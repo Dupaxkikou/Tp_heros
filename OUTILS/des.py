@@ -1,13 +1,9 @@
-"""Table de dés : on parie que le total de deux dés sera plus ou moins de 7."""
-
 import random
 
 from ASCII.ascii_des import animer_lancer, ecran_resultat_des
 
 
 def _afficher_regles() -> None:
-    """Affiche les deux paris possibles."""
-
     print()
     print("On lance deux dés : le total va de 2 à 12.")
     print()
@@ -18,8 +14,6 @@ def _afficher_regles() -> None:
 
 
 def _pari_gagne(choix: str, de1: int, de2: int) -> bool:
-    """Dit si le pari choisi est gagnant pour ce lancer."""
-
     total: int = de1 + de2
     gagne: bool = False
 
@@ -32,8 +26,6 @@ def _pari_gagne(choix: str, de1: int, de2: int) -> bool:
 
 
 def lancer_des(gameState: dict) -> float:
-    """Joue un pari au lancer de dés et renvoie le gain net."""
-
     gain_net: float = 0.0
     argent: float = gameState["argent"]
 

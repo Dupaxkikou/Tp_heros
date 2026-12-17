@@ -1,5 +1,3 @@
-"""Morpion : le joueur (X) affronte l'adversaire (O)."""
-
 import random
 import time
 
@@ -7,13 +5,11 @@ from ASCII.ascii_morpion import afficher_morpion
 
 
 def _lignes() -> list:
-    """Les 8 lignes gagnantes (numéros de cases de 0 à 8)."""
     res: list = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]]
     return res
 
 
 def _gagnant(plateau: list) -> str:
-    """Retourne "X" ou "O" si une ligne est complète, sinon ""."""
     res: str = ""
     lignes: list = _lignes()
     for ligne in lignes:
@@ -23,7 +19,6 @@ def _gagnant(plateau: list) -> str:
 
 
 def _case_gagnante(plateau: list, symbole: str) -> int:
-    """Retourne la case qui permet à 'symbole' de gagner tout de suite (ou -1)."""
     res: int = -1
     lignes: list = _lignes()
     for ligne in lignes:
@@ -40,8 +35,6 @@ def _case_gagnante(plateau: list, symbole: str) -> int:
 
 
 def _coup_ordi(plateau: list) -> int:
-    """L'adversaire (O) : il gagne si possible, sinon il bloque, sinon centre, coins, côtés.
-    Mais une fois sur quatre, il joue au hasard (il est distrait)."""
     res: int = -1
     if random.randint(1, 4) == 1:
         while res == -1:
@@ -62,7 +55,6 @@ def _coup_ordi(plateau: list) -> int:
 
 
 def jouer_partie(message: str) -> str:
-    """Joue une partie : retourne "gagne", "perdu" ou "egalite"."""
     plateau: list = [" "] * 9
     fin: str = ""
     while fin == "":
@@ -70,7 +62,7 @@ def jouer_partie(message: str) -> str:
         choix: str = input("Votre case (1 à 9) > ")
 
         if choix == "0":
-            fin = "gagne"                               # code admin secret : on passe l'épreuve
+            fin = "gagne"
         elif choix not in ["1", "2", "3", "4", "5", "6", "7", "8", "9"]:
             message = "Tapez un chiffre de 1 à 9."
         elif plateau[int(choix) - 1] != " ":
@@ -84,7 +76,7 @@ def jouer_partie(message: str) -> str:
                 fin = "egalite"
             else:
                 afficher_morpion(plateau, "L'adversaire réfléchit...")
-                time.sleep(random.randint(1, 3))        # il réfléchit entre 1 et 3 secondes
+                time.sleep(random.randint(1, 3))
                 case_ordi: int = _coup_ordi(plateau)
                 plateau[case_ordi] = "O"
                 message = "L'adversaire a joué en case " + str(case_ordi + 1) + ". À vous !"

@@ -23,12 +23,12 @@ def page35(gameState: dict) -> int:
     print("Vous tirez chacun votre tour, toi en premier. Le dernier debout gagne.")
     input("Appuyez sur Entrée pour commencer... ")
 
-    position: int = random.randint(1,6)            # emplacement actuel du barillet
+    position: int = random.randint(1,6)
     tour: str = "joueur"
     fin: bool = False
 
     while not fin:
-        if tour == "joueur":            #tour du joueur
+        if tour == "joueur":
             print("")
             print("=== C'est à vous. ===")
             choix: str = ""
@@ -45,7 +45,7 @@ def page35(gameState: dict) -> int:
             if random.randint(1, 6) == position:
                 print("BANG !")
 
-                res = 39                  # GAME OVER
+                res = 39
 
                 fin = True
             else:
@@ -54,7 +54,7 @@ def page35(gameState: dict) -> int:
                 if position == 7:
                     position = 1
                 tour = "adversaire"
-        else:                   #tour de l'adversaire
+        else:
             print("")
             print("=== L'adversaire prend le revolver et tourne le barillet. ===")
             time.sleep(2)

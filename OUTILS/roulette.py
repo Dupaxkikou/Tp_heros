@@ -1,13 +1,9 @@
-"""Jeu de roulette française : tirage, paris et argent du joueur."""
-
 import random
 
 from ASCII.ascii_roulette import ROUGES, animer_tirage, ecran_resultat
 
 
 def _roue() -> list:
-    """L'ordre des cases sur la roue française."""
-
     res: list = [
         0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13,
         36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14,
@@ -17,8 +13,6 @@ def _roue() -> list:
 
 
 def _lancer_bille() -> int:
-    """Tire la case gagnante au hasard et anime la bille jusqu'à cette case."""
-
     roue: list = _roue()
     index_gagnant: int = random.randint(0, len(roue) - 1)
     animer_tirage(roue, index_gagnant)
@@ -27,8 +21,6 @@ def _lancer_bille() -> int:
 
 
 def roulette(gameState: dict) -> float:
-    """Joue un pari rouge, noir ou vert et renvoie le gain net."""
-
     gain_net: float = 0.0
     argent: float = gameState["argent"]
 

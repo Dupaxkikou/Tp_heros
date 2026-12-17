@@ -8,6 +8,6 @@ def page12(gameState: dict) -> int:
 
     res = -1
     effacer()
-    ascii_police(gameState["nom"])    # image fixe de la voiture de police
-    time.sleep(4)                     # on la laisse 2 secondes, puis le GAME OVER s'affiche
+    ascii_police(gameState["nom"])
+    time.sleep(4)
     return res

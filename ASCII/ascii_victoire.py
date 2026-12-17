@@ -1,7 +1,5 @@
 import time
 
-# Image ASCII de la victoire (coupe dorée + rayons animés), générée à partir d'un dessin.
-# Utilisation : ascii_victoire(gameState["nom"])  -> terminal conseillé : au moins 40 lignes de haut
 
 RESET = "\033[0m"
 
@@ -153,27 +151,22 @@ FRAMES = [
 ]
 
 
-
 def _montrer(frame: list) -> None:
-    """Redessine l'image sans effacer l'écran (pas de clignotement)."""
     print("\033[H" + "\n".join(frame), flush=True)
 
 
 def ascii_victoire(nom: str) -> None:
-    print("\033[2J\033[H\033[?25l", end="")        # efface l'écran et cache le curseur
+    print("\033[2J\033[H\033[?25l", end="")
 
-    # 1) l'image se dessine de haut en bas
     for i in range(len(FRAMES[0])):
         print("\033[H" + "\n".join(FRAMES[0][:i + 1]), flush=True)
         time.sleep(0.04)
     time.sleep(0.5)
 
-    # 2) les rayons tournent autour de la coupe
     for tour in range(24):
         _montrer(FRAMES[tour % 4])
         time.sleep(0.12)
 
-    # 3) image finale + message
     _montrer(FRAMES[0])
     print("\033[93m" + ("V I C T O I R E  :  BRAVO " + nom.upper() + " !").center(72) + RESET)
-    print("\033[?25h", end="")                        # remet le curseur
+    print("\033[?25h", end="")

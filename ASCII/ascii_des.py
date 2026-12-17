@@ -1,19 +1,3 @@
-"""
-ascii_des : deux dés en pixel art qui roulent sur un tapis néon + écran de résultat.
-
-Deux fonctions à utiliser :
-    animer_lancer(de1, de2)
-        les dés rebondissent et tournent sur le tapis, ralentissent puis
-        s'arrêtent sur les faces de1 et de2 (de 1 à 6) et s'illuminent.
-    ecran_resultat_des(de1, de2, gain_net, mise, argent)
-        écran GAGNÉ (confettis) ou PERDU, avec le total en chiffres géants.
-
-Nécessite un terminal qui gère les couleurs ANSI 24 bits d'au moins 61 colonnes
-sur 21 lignes. Sinon (IDLE, Thonny...), une version texte simple est affichée.
-
-Même technique que la roulette : deux pixels par caractère "▀".
-"""
-
 import math
 import random
 import time
@@ -26,12 +10,11 @@ from ASCII.ascii_roulette import (BLANC, CYAN, FOND, OR, ROSE, animer_ecran, des
 
 
 LARGEUR: int = 61
-HAUTEUR: int = 36            # en pixels : 2 pixels par ligne de terminal
-DEMI_DE: float = 8.5         # un dé fait 17 pixels de côté
+HAUTEUR: int = 36
+DEMI_DE: float = 8.5
 CORPS_DE: tuple = (205, 25, 55)
 VIOLET: tuple = (90, 30, 140)
 
-# Position des points sur chaque face (coordonnées de -1 à 1)
 POINTS: dict = {
     1: [(0, 0)],
     2: [(-0.5, -0.5), (0.5, 0.5)],
@@ -42,12 +25,7 @@ POINTS: dict = {
 }
 
 
-# ----------------------------------------------------------------------------
-# Le tapis (dessiné une seule fois)
-# ----------------------------------------------------------------------------
-
 def distance_tapis(x: float, y: float) -> float:
-    """Distance (négative à l'intérieur) au bord du tapis, un rectangle arrondi."""
     demi_l = 28.5
     demi_h = 13.5
     rayon = 6.0
@@ -58,7 +36,6 @@ def distance_tapis(x: float, y: float) -> float:
 
 
 def construire_tapis() -> list:
-    """Image du fond : étoiles, liseré néon, bord doré et tapis vert."""
     hasard = random.Random(11)
     image = []
     for y in range(HAUTEUR):
@@ -89,20 +66,15 @@ def construire_tapis() -> list:
 TAPIS: list = construire_tapis()
 
 
-# ----------------------------------------------------------------------------
-# Les dés
-# ----------------------------------------------------------------------------
-
 def couleur_de(u: float, v: float, valeur: int, lueur: bool) -> tuple | None:
-    """Couleur du dé au point (u, v) de sa face (de -1 à 1), None si hors du dé."""
     res = None
-    n = (abs(u) ** 5 + abs(v) ** 5) ** 0.2      # < 1 : dans le carré arrondi
+    n = (abs(u) ** 5 + abs(v) ** 5) ** 0.2
     if n <= 1.0:
         if n > 0.82:
             if u + v < 0:
-                res = eclaircir(CORPS_DE, 1.4)      # arête éclairée (haut gauche)
+                res = eclaircir(CORPS_DE, 1.4)
             else:
-                res = eclaircir(CORPS_DE, 0.6)      # arête dans l'ombre (bas droite)
+                res = eclaircir(CORPS_DE, 0.6)
         else:
             res = eclaircir(CORPS_DE, 1.0 - 0.09 * (u + v))
         for point in POINTS[valeur]:
@@ -114,7 +86,6 @@ def couleur_de(u: float, v: float, valeur: int, lueur: bool) -> tuple | None:
 
 
 def dessiner_ombre(image: list, cx: float, sol: float, rayon_x: float) -> None:
-    """Assombrit le tapis sous un dé."""
     for y in range(int(sol) - 3, int(sol) + 4):
         for x in range(int(cx - rayon_x) - 1, int(cx + rayon_x) + 2):
             if 0 <= y < HAUTEUR and 0 <= x < LARGEUR:
@@ -124,7 +95,6 @@ def dessiner_ombre(image: list, cx: float, sol: float, rayon_x: float) -> None:
 
 def dessiner_de(image: list, cx: float, cy: float, angle: float, valeur: int,
                 lueur: bool) -> None:
-    """Dessine un dé tourné d'un certain angle."""
     c = math.cos(angle)
     s = math.sin(angle)
     portee = int(DEMI_DE * 1.6) + 2
@@ -140,7 +110,6 @@ def dessiner_de(image: list, cx: float, cy: float, angle: float, valeur: int,
 
 def image_des(positions: list, hauteurs: list, angles: list, faces: list,
               lueur: bool) -> list:
-    """Image du tapis avec les deux dés (ombres puis dés)."""
     image = []
     for ligne in TAPIS:
         image.append(list(ligne))
@@ -153,12 +122,10 @@ def image_des(positions: list, hauteurs: list, angles: list, faces: list,
 
 
 def afficher_image_des(image: list, titre: str, pied: str) -> None:
-    """Redessine tout l'écran : titre, tapis, pied de page."""
     print("\033[H" + "\n".join([titre] + lignes_image(image) + [pied]))
 
 
 def animation_couleur(de1: int, de2: int) -> None:
-    """Lancer animé : les dés rebondissent, tournent, puis se posent."""
     titre = ligne_degrade("★  D É S  D U  C A S I N O  ★", LARGEUR, [ROSE, CYAN])
     finales = [de1, de2]
     faces = [random.randint(1, 6), random.randint(1, 6)]
@@ -185,7 +152,6 @@ def animation_couleur(de1: int, de2: int) -> None:
         afficher_image_des(image, titre, pied)
         time.sleep(0.045)
 
-    # les dés s'illuminent
     pied = ligne_composee([("TOTAL : ", OR, FOND),
                            (" " + str(de1) + " + " + str(de2) + " = " + str(de1 + de2) + " ",
                             BLANC, VIOLET)], LARGEUR)
@@ -196,7 +162,6 @@ def animation_couleur(de1: int, de2: int) -> None:
 
 
 def animation_simple(de1: int, de2: int) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     print()
     print("Les dés roulent", end="", flush=True)
     for i in range(6):
@@ -207,19 +172,13 @@ def animation_simple(de1: int, de2: int) -> None:
 
 
 def animer_lancer(de1: int, de2: int) -> None:
-    """Anime le lancer de deux dés qui s'arrêtent sur les faces de1 et de2."""
     if couleurs_disponibles():
         animation_couleur(de1, de2)
     else:
         animation_simple(de1, de2)
 
 
-# ----------------------------------------------------------------------------
-# Écran de résultat
-# ----------------------------------------------------------------------------
-
 def issue_des(gain_net: float, mise: int) -> str:
-    """Retourne gagne ou perdu."""
     res = "perdu"
     if gain_net > 0:
         res = "gagne"
@@ -227,7 +186,6 @@ def issue_des(gain_net: float, mise: int) -> str:
 
 
 def construire_ecran_des(de1: int, de2: int, gain_net: float, mise: int, argent: float) -> list:
-    """Construit la grille de l'écran de résultat (même mise en page que la roulette)."""
     genre = issue_des(gain_net, mise)
     style = STYLES[genre]
     grille = grille_vide()
@@ -249,7 +207,6 @@ def construire_ecran_des(de1: int, de2: int, gain_net: float, mise: int, argent:
 
 
 def resultat_simple(de1: int, de2: int, gain_net: float, mise: int) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     print()
     if gain_net > 0:
         print("Bravo ! Tu gagnes", gain_net, "euros de bénéfice.")
@@ -258,7 +215,6 @@ def resultat_simple(de1: int, de2: int, gain_net: float, mise: int) -> None:
 
 
 def ecran_resultat_des(de1: int, de2: int, gain_net: float, mise: int, argent: float) -> None:
-    """Affiche l'écran de résultat du lancer (gagné ou perdu)."""
     if couleurs_disponibles():
         animer_ecran(construire_ecran_des(de1, de2, gain_net, mise, argent),
                      issue_des(gain_net, mise))

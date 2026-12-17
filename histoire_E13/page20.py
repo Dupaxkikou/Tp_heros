@@ -8,18 +8,18 @@ def page20(gameState: dict) -> int:
     print("                  ")
     roulette(gameState)
 
-    while res == -2:                  # on reste à la table tant que le joueur n'a pas choisi 2 ou 3
+    while res == -2:
         print("Que faites-vous ?")
         if gameState["argent"] >= 1:
             print("1 - Vous continuez à jouer à la roulette   2 - Vous voulez changer de jeu  3 - Vous allez rembourser la mafia")
         else:
-            gris: str = "\033[38;5;239m"   # texte 239
+            gris: str = "\033[38;5;239m"
             gras: str = "\033[1m"
-            fin: str = "\033[0m"           # remet le style normal
+            fin: str = "\033[0m"
             print(gris + "1 - Vous continuez à jouer à la roulette   2 - Vous voulez changer de jeu" + fin
                   + gras + "  3 - Vous allez rembourser la mafia" + fin)
 
-        choix = input("> ")           # la saisie avant de tester le choix
+        choix = input("> ")
 
         if choix == "3":
             res = 24

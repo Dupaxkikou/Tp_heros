@@ -21,20 +21,20 @@ def page21(gameState: dict) -> int:
         ecrire("Chaque partie coûte 10€. Trois symboles identiques rapportent 60€,")
         ecrire("deux symboles identiques vous rendent votre mise.")
 
-    while res == -2:                  # on reste à la machine tant que le joueur n'a pas choisi 2 ou 3
+    while res == -2:
         print("Que faites-vous ?")
         if deja_joue and gameState["argent"] >= mise:
             print("(Entrée : relancer la machine)")
         if gameState["argent"] >= mise:
             print("1 - Vous lancez la machine (10€)   2 - Vous voulez changer de jeu  3 - Vous allez rembourser la mafia")
         else:
-            gris: str = "\033[38;5;239m"   # texte 239
-            fin: str = "\033[0m"           # remet le style normal
+            gris: str = "\033[38;5;239m"
+            fin: str = "\033[0m"
             print(gris + "1 - Vous lancez la machine (10€)" + fin + "   2 - Vous voulez changer de jeu  3 - Vous allez rembourser la mafia")
 
-        choix = input("> ")           # la saisie avant de tester le choix
+        choix = input("> ")
         if choix == "" and deja_joue:
-            choix = "1"               # Entrée seule : on relance la machine
+            choix = "1"
 
         if choix == "2":
             res = 14

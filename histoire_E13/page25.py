@@ -12,7 +12,7 @@ def page25(gameState: dict) -> int:
     input("Appuie sur Entrée pour continuer")
     gameState["inventaire"].append("honnête")
     if gameState["inventaire"].count("honnête") >= 3:
-        res = 38                          # fin secrète : l'honnête homme
+        res = 38
     else:
         res = 23
     return res

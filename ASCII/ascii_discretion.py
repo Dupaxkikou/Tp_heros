@@ -1,5 +1,3 @@
-"""Dessin du labyrinthe dans le noir (le jeu est dans la page 11)."""
-
 RESET = "\033[0m"
 GRIS = "\033[90m"
 BLEU = "\033[94m"
@@ -10,8 +8,6 @@ BLANC = "\033[97m"
 
 def afficher_labyrinthe(labyrinthe: list, vus: list, x: int, y: int,
                         rayon: int, coups: int, message: str) -> None:
-    """Affiche ce que le joueur voit : le bout de couloir éclairé autour de lui
-    et, en gris, les endroits où il est déjà passé. Chaque case fait 2 caractères."""
     print("\033[H", end="")
     print(BLANC + "LABYRINTHE DANS LE NOIR" + RESET + "   coups : " + str(coups) + "\033[K")
     print("\033[K")
@@ -20,7 +16,7 @@ def afficher_labyrinthe(labyrinthe: list, vus: list, x: int, y: int,
         texte = ""
         for colonne in range(len(labyrinthe[ligne])):
             case = labyrinthe[ligne][colonne]
-            proche = (colonne - x) ** 2 + (ligne - y) ** 2 <= rayon ** 2    # dans la lumière ?
+            proche = (colonne - x) ** 2 + (ligne - y) ** 2 <= rayon ** 2
 
             if colonne == x and ligne == y:
                 texte = texte + JAUNE + "@ "

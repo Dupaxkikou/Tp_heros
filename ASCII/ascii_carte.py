@@ -1,10 +1,7 @@
-"""Carte à jouer en pixel art : ascii_carte(["Roi", "Coeur"])."""
-
 from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
 
 
 def poser(image: list, motif: list, x: int, y: int, couleurs: dict, zoom: int, retourne: bool) -> None:
-    """Dessine un motif sur l'image. Un '.' laisse le pixel tel quel."""
     hauteur: int = len(motif)
     largeur: int = len(motif[0])
     for ligne in range(hauteur * zoom):
@@ -19,7 +16,6 @@ def poser(image: list, motif: list, x: int, y: int, couleurs: dict, zoom: int, r
 
 
 def fond_carte() -> list:
-    """Retourne une carte vierge : blanche, bord gris, coins arrondis."""
     blanc: tuple = (245, 242, 232)
     bord: tuple = (150, 145, 160)
     image: list = []
@@ -29,7 +25,7 @@ def fond_carte() -> list:
             dx: int = min(x, 30 - x)
             dy: int = min(y, 43 - y)
             if dx + dy < 2:
-                ligne.append(None)            # coin transparent
+                ligne.append(None)
             elif dx == 0 or dy == 0 or dx + dy == 2:
                 ligne.append(bord)
             else:
@@ -63,7 +59,6 @@ def grand_symbole(couleur: str) -> list:
 
 
 def poser_coins(image: list, valeur: str, couleur: str, encre: tuple) -> None:
-    """La valeur et le symbole en haut à gauche, puis à l'envers en bas à droite."""
     chiffres: dict = {
         "A": [".#.", "#.#", "###", "#.#", "#.#"], "V": ["#.#", "#.#", "#.#", "#.#", ".#."],
         "D": ["##.", "#.#", "#.#", "#.#", "##."], "R": ["##.", "#.#", "##.", "#.#", "#.#"],
@@ -86,10 +81,9 @@ def poser_coins(image: list, valeur: str, couleur: str, encre: tuple) -> None:
 
 
 def poser_points(image: list, nombre: int, couleur: str, encre: tuple) -> None:
-    """Place les symboles des cartes de 2 à 10, comme sur une vraie carte."""
-    g: int = 9          # colonne de gauche
-    m: int = 13         # colonne du milieu
-    d: int = 17         # colonne de droite
+    g: int = 9
+    m: int = 13
+    d: int = 17
     places: dict = {
         2: [(m, 7), (m, 32)],
         3: [(m, 7), (m, 19), (m, 32)],
@@ -102,20 +96,18 @@ def poser_points(image: list, nombre: int, couleur: str, encre: tuple) -> None:
         10: [(g, 7), (d, 7), (m, 11), (g, 15), (d, 15), (g, 24), (d, 24), (m, 28), (g, 32), (d, 32)],
     }
     for place in places[nombre]:
-        # les symboles du bas sont à l'envers
         poser(image, petit_symbole(couleur), place[0], place[1], {"#": encre}, 1, place[1] > 19)
 
 
 def poser_figure(image: list, valeur: str, couleur: str, encre: tuple) -> None:
-    """Dessine le Valet, la Dame ou le Roi dans un cadre doré."""
     teintes: dict = {
-        "O": (232, 185, 50),     # or
-        "P": (240, 190, 150),    # peau
-        "N": (30, 25, 40),       # yeux
-        "B": (205, 208, 222),    # barbe et col
-        "H": (120, 72, 40),      # cheveux
-        "S": (50, 90, 175),      # bleu
-        "R": encre,              # habit
+        "O": (232, 185, 50),
+        "P": (240, 190, 150),
+        "N": (30, 25, 40),
+        "B": (205, 208, 222),
+        "H": (120, 72, 40),
+        "S": (50, 90, 175),
+        "R": encre,
     }
     personnages: dict = {
         "Roi": [
@@ -143,7 +135,6 @@ def poser_figure(image: list, valeur: str, couleur: str, encre: tuple) -> None:
             "..SSS.SSS.H", ".NNNN.NNNNH",
         ],
     }
-    # cadre doré
     for y in range(8, 36):
         for x in range(9, 22):
             if x == 9 or x == 21 or y == 8 or y == 35:
@@ -152,7 +143,6 @@ def poser_figure(image: list, valeur: str, couleur: str, encre: tuple) -> None:
 
 
 def afficher_pixels(image: list) -> None:
-    """Affiche l'image : deux pixels l'un sur l'autre par caractère."""
     for y in range(0, len(image), 2):
         ligne: str = ""
         for x in range(len(image[y])):
@@ -170,7 +160,6 @@ def afficher_pixels(image: list) -> None:
 
 
 def ascii_carte(carte: list) -> None:
-    """Affiche la carte tirée. carte = ["valeur", "couleur"], ex : ["As", "Pique"]."""
     valeur: str = carte[0]
     couleur: str = carte[1]
 
@@ -193,4 +182,4 @@ def ascii_carte(carte: list) -> None:
 
 
 if __name__ == "__main__":
-    ascii_carte(["Roi", "Coeur"])   # pour tester : python -m ASCII.ascii_carte
+    ascii_carte(["Roi", "Coeur"])

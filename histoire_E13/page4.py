@@ -1,5 +1,5 @@
 from OUTILS.ecrire import effacer,ecrire
-from ASCII.ascii_malette import ascii_mallette
+from ASCII.ascii_mallette import ascii_mallette
 
 def page4(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu

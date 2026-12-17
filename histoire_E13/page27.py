@@ -4,7 +4,6 @@ import time
 
 
 def page27(gameState: dict) -> int:
-    """Permet au joueur de voler de l'argent sans dépasser la caisse."""
     res: int = -2
     jour: int = 1
     argent_vole: int = 0

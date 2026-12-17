@@ -1,5 +1,3 @@
-"""Dessin du mini-jeu des raviolis, un jeu de mémoire façon Simon (le jeu est dans la page 6)."""
-
 RESET = "\033[0m"
 GRIS = "\033[90m"
 VERT = "\033[32m"
@@ -7,7 +5,6 @@ ROUGE = "\033[31m"
 JAUNE = "\033[33m"
 BLANC = "\033[97m"
 
-# Les 4 ingrédients : (nom, couleur du texte, couleur du fond quand il s'allume)
 INGREDIENTS = [
     ("EAU", "\033[34m", "\033[44m\033[97m"),
     ("SEL", "\033[97m", "\033[47m\033[30m"),
@@ -26,14 +23,12 @@ CASSEROLE = [
 
 
 def afficher_simon(allume: int, manche: int, total: int, erreurs: int, message: str) -> None:
-    """Affiche l'écran du jeu. allume = numéro de l'ingrédient allumé (0 = aucun)."""
-    print("\033[H", end="")                      # retour en haut de l'écran
+    print("\033[H", end="")
 
     for ligne in CASSEROLE:
         print(" " * 6 + GRIS + ligne + RESET + "\033[K")
     print("\033[K")
 
-    # les 4 ingrédients côte à côte : celui qui est allumé change de couleur
     haut = "    "
     milieu = "    "
     bas = "    "
@@ -56,4 +51,4 @@ def afficher_simon(allume: int, manche: int, total: int, erreurs: int, message: 
           + "      Erreurs : " + ROUGE + "X" * erreurs + GRIS + "." * (3 - erreurs) + RESET + "\033[K")
     print("\033[K")
     print("    " + JAUNE + message + RESET + "\033[K")
-    print("\033[J", end="")                      # efface le reste de l'écran
+    print("\033[J", end="")

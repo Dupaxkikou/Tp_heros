@@ -4,7 +4,6 @@ from OUTILS.ecrire import ecrire,effacer
 def page11(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
-    # S = départ, E = sortie, # = mur
     plan: list = [
         "#############################",
         "#S      #   #         # #   #",

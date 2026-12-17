@@ -1,21 +1,3 @@
-"""
-ascii_roulette : roue de roulette en pixel art (tirage animé) + écran de résultat.
-
-Deux fonctions à utiliser :
-    animer_tirage(roue, index_gagnant)
-        la roue néon tourne, la bille ralentit puis se pose dans la case gagnante,
-        qui se retrouve sous le repère ▼ et clignote.
-    ecran_resultat(numero, gain_net, mise, argent)
-        écran JACKPOT (zéro vert), GAGNÉ (pluie de confettis), PARTAGE ou PERDU.
-
-Nécessite un terminal qui gère les couleurs ANSI 24 bits (terminal Windows, VS Code,
-Linux, macOS) d'au moins 61 colonnes sur 26 lignes. Sinon (IDLE, Thonny...), une
-version texte simple est affichée.
-
-Technique : comme pour le crâne du GAME OVER, deux pixels sont dessinés dans un seul
-caractère "▀" (moitié haute = couleur du texte, moitié basse = couleur du fond).
-"""
-
 import math
 import random
 import time
@@ -28,7 +10,6 @@ ROUGES: list = [
     19, 21, 23, 25, 27, 30, 32, 34, 36,
 ]
 
-# Palette (R, V, B)
 FOND: tuple = (13, 2, 34)
 ROSE: tuple = (255, 60, 170)
 CYAN: tuple = (40, 205, 225)
@@ -42,14 +23,12 @@ ARC_EN_CIEL: list = [(255, 70, 70), (255, 170, 50), (255, 235, 60), (80, 230, 12
                      (40, 205, 225), (110, 110, 255), (210, 90, 255)]
 BRUIT: tuple = (90, 20, 60)
 
-# Dimensions de l'image de la roue (en pixels : 2 pixels par ligne de terminal)
 LARGEUR: int = 61
 HAUTEUR: int = 44
 CENTRE_X: float = 30.5
 CENTRE_Y: float = 22.0
 COLONNE_REPERE: int = 30
 
-# Police 5 x 7 pour les chiffres du résultat
 POLICE: dict = {
     "0": [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
     "1": ["..#..", ".##..", "..#..", "..#..", "..#..", "..#..", ".###."],
@@ -67,16 +46,10 @@ LARGEUR_ECRAN: int = 61
 HAUTEUR_ECRAN: int = 15
 SIGNES_BRUIT: str = "#@$%&*01"
 SIGNES_CONFETTIS: str = "✦*▪·◆"
-# les confettis évitent les lignes de texte (bannière, pastille, gain, argent)
 LIGNES_CONFETTIS: list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
 
 
-# ----------------------------------------------------------------------------
-# Petits outils de couleur
-# ----------------------------------------------------------------------------
-
 def melanger(a: tuple, b: tuple, t: float) -> tuple:
-    """Mélange deux couleurs : t = 0 donne a, t = 1 donne b."""
     res = (int(a[0] + (b[0] - a[0]) * t),
            int(a[1] + (b[1] - a[1]) * t),
            int(a[2] + (b[2] - a[2]) * t))
@@ -84,13 +57,11 @@ def melanger(a: tuple, b: tuple, t: float) -> tuple:
 
 
 def eclaircir(c: tuple, k: float) -> tuple:
-    """Multiplie la luminosité d'une couleur (k < 1 assombrit, k > 1 éclaircit)."""
     res = (min(255, int(c[0] * k)), min(255, int(c[1] * k)), min(255, int(c[2] * k)))
     return res
 
 
 def couleur_case(numero: int) -> tuple:
-    """Couleur de la case d'un numéro : vert pour 0, rouge ou noir sinon."""
     res = CASE_NOIRE
     if numero == 0:
         res = CASE_VERTE
@@ -100,7 +71,6 @@ def couleur_case(numero: int) -> tuple:
 
 
 def nom_couleur(numero: int) -> str:
-    """Nom de la couleur d'un numéro."""
     res = "NOIR"
     if numero == 0:
         res = "VERT"
@@ -110,19 +80,13 @@ def nom_couleur(numero: int) -> str:
 
 
 def couleur_degrade(palette: list, t: float) -> tuple:
-    """Couleur au point t (de 0 à 1) d'un dégradé qui traverse toutes les couleurs de la palette."""
     position = t * (len(palette) - 1)
     i = min(int(position), len(palette) - 2)
     res = melanger(palette[i], palette[i + 1], position - i)
     return res
 
 
-# ----------------------------------------------------------------------------
-# Lignes de texte colorées (titre, pied de page)
-# ----------------------------------------------------------------------------
-
 def ligne_composee(morceaux: list, largeur: int) -> str:
-    """Centre des morceaux (texte, couleur du texte, couleur du fond) sur une ligne."""
     total = 0
     for morceau in morceaux:
         total += len(morceau[0])
@@ -135,7 +99,6 @@ def ligne_composee(morceaux: list, largeur: int) -> str:
 
 
 def ligne_degrade(texte: str, largeur: int, palette: list) -> str:
-    """Ligne centrée dont les lettres suivent un dégradé (liste de couleurs)."""
     morceaux = []
     for i in range(len(texte)):
         morceaux.append((texte[i], couleur_degrade(palette, i / max(1, len(texte) - 1)), FOND))
@@ -143,18 +106,12 @@ def ligne_degrade(texte: str, largeur: int, palette: list) -> str:
 
 
 def ligne_repere(largeur: int) -> str:
-    """Ligne contenant le repère ▼ au-dessus de la roue."""
     res = bg(FOND) + " " * COLONNE_REPERE + fg(OR) + "▼"
     res += bg(FOND) + " " * (largeur - COLONNE_REPERE - 1) + RESET
     return res
 
 
-# ----------------------------------------------------------------------------
-# La roue vue du dessus
-# ----------------------------------------------------------------------------
-
 def calculer_polaire() -> list:
-    """Pour chaque pixel de l'image : sa distance au centre et son angle."""
     res = []
     for y in range(HAUTEUR):
         ligne = []
@@ -167,7 +124,6 @@ def calculer_polaire() -> list:
 
 
 def calculer_etoiles() -> dict:
-    """Quelques étoiles fixes dans le fond (même ciel à chaque image)."""
     hasard = random.Random(7)
     res = {}
     for i in range(40):
@@ -186,43 +142,42 @@ ETOILES: dict = calculer_etoiles()
 
 def couleur_pixel(roue: list, x: int, y: int, rotation: float,
                   case_clignote: int, clignote: float) -> tuple:
-    """Couleur d'un pixel de la roue (sans la bille)."""
     res = ETOILES.get((x, y), FOND)
     r = POLAIRE[y][x][0]
     a = POLAIRE[y][x][1]
 
     if r <= 22:
-        tour = ((a - rotation) / (2 * math.pi)) % 1.0   # position dans le tour, de 0 à 1
+        tour = ((a - rotation) / (2 * math.pi)) % 1.0
         position = tour * len(roue)
         numero_case = int(position)
         reste = position - numero_case
 
         if r > 21:
-            res = ROSE                                   # liseré néon
+            res = ROSE
         elif r > 19.5:
-            res = eclaircir((240, 190, 60), 0.8 + 0.2 * math.sin(a * 3))   # bord doré
+            res = eclaircir((240, 190, 60), 0.8 + 0.2 * math.sin(a * 3))
         elif r > 17.5:
-            res = PISTE                                  # piste de la bille
+            res = PISTE
         elif r > 12:
             if reste < 0.06 or reste > 0.94:
-                res = (205, 155, 45)                     # séparation dorée
+                res = (205, 155, 45)
             else:
                 c = couleur_case(roue[numero_case])
                 if numero_case == case_clignote:
                     c = melanger(c, OR, clignote)
                 res = eclaircir(c, 0.72 + 0.28 * (r - 12) / 5.5)
         elif r > 10.5:
-            res = (240, 190, 60)                         # anneau doré
+            res = (240, 190, 60)
         elif r > 3.5:
             if r > 9.2:
-                res = CYAN                               # anneau néon
+                res = CYAN
             else:
                 rayon_colore = (75, 25, 125)
                 if int(tour * 8) % 2 == 1:
                     rayon_colore = (30, 70, 130)
                 res = eclaircir(rayon_colore, 0.7 + r / 20)
         elif r < 2:
-            res = (255, 235, 140)                        # cœur de la roue
+            res = (255, 235, 140)
         else:
             res = (205, 150, 40)
     return res
@@ -230,7 +185,6 @@ def couleur_pixel(roue: list, x: int, y: int, rotation: float,
 
 def image_roue(roue: list, rotation: float, billes: list,
                case_clignote: int, clignote: float) -> list:
-    """Construit l'image (liste de lignes de pixels) de la roue et des billes."""
     image = []
     for y in range(HAUTEUR):
         ligne = []
@@ -238,7 +192,6 @@ def image_roue(roue: list, rotation: float, billes: list,
             ligne.append(couleur_pixel(roue, x, y, rotation, case_clignote, clignote))
         image.append(ligne)
 
-    # billes : (angle, distance au centre, rayon, couleur)
     for bille in billes:
         bx = CENTRE_X + bille[1] * math.cos(bille[0])
         by = CENTRE_Y + bille[1] * math.sin(bille[0])
@@ -250,7 +203,6 @@ def image_roue(roue: list, rotation: float, billes: list,
 
 
 def lignes_image(image: list) -> list:
-    """Transforme l'image en lignes de terminal (2 pixels par caractère ▀)."""
     res = []
     for y in range(0, len(image), 2):
         ligne = ""
@@ -261,31 +213,23 @@ def lignes_image(image: list) -> list:
 
 
 def afficher_image_roue(image: list, titre: str, pied: str) -> None:
-    """Redessine tout l'écran : titre, repère, roue, pied de page."""
     lignes = [titre, ligne_repere(LARGEUR)] + lignes_image(image) + [pied]
     print("\033[H" + "\n".join(lignes))
 
 
-# ----------------------------------------------------------------------------
-# Mouvement de la bille et de la roue
-# ----------------------------------------------------------------------------
-
 def angle_roue(t: float, rotation_finale: float) -> float:
-    """Rotation de la roue à l'instant t (0 à 1) : elle ralentit jusqu'à l'arrêt."""
     freinage = 1 - (1 - t) ** 2
     return rotation_finale - 2 * math.pi * 1.2 * (1 - freinage)
 
 
 def angle_bille(t: float, rotation_finale: float, centre_case: float,
                 tours_bille: float) -> float:
-    """Angle de la bille : elle tourne dans l'autre sens que la roue, puis se pose."""
     freinage = 1 - (1 - t) ** 3
     relatif = 2 * math.pi * tours_bille * (1 - freinage)
     return angle_roue(t, rotation_finale) + centre_case + relatif
 
 
 def distance_bille(t: float) -> float:
-    """Distance de la bille au centre : sur la piste, puis elle tombe dans la case."""
     d = min(1.0, max(0.0, (t - 0.7) / 0.3))
     lisse = d * d * (3 - 2 * d)
     res = 18.5 - 3.5 * lisse + 0.9 * abs(math.sin(d * 3 * math.pi)) * (1 - d)
@@ -293,10 +237,8 @@ def distance_bille(t: float) -> float:
 
 
 def animation_couleur(roue: list, index_gagnant: int) -> None:
-    """Tirage animé en pixel art."""
     pas = 2 * math.pi / len(roue)
     centre_case = (index_gagnant + 0.5) * pas
-    # à la fin, la case gagnante est tout en haut, sous le repère ▼
     rotation_finale = -math.pi / 2 - centre_case
     tours_bille = 5 + random.random() * 1.5
     numero = roue[index_gagnant]
@@ -310,7 +252,6 @@ def animation_couleur(roue: list, index_gagnant: int) -> None:
         rotation = angle_roue(t, rotation_finale)
         billes = []
         if t < 0.7:
-            # traînée lumineuse derrière la bille
             for k in range(5, 0, -1):
                 tk = max(0.0, t - 0.012 * k)
                 billes.append((angle_bille(tk, rotation_finale, centre_case, tours_bille),
@@ -325,7 +266,6 @@ def animation_couleur(roue: list, index_gagnant: int) -> None:
         afficher_image_roue(image, titre, pied)
         time.sleep(0.04)
 
-    # la case gagnante clignote
     pied = ligne_composee([("NUMÉRO GAGNANT : ", OR, FOND),
                            (" " + str(numero) + " ", BLANC, couleur_case(numero))], LARGEUR)
     for j in range(8):
@@ -339,7 +279,6 @@ def animation_couleur(roue: list, index_gagnant: int) -> None:
 
 
 def animation_simple(roue: list, index_gagnant: int) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     print()
     print("La bille tourne", end="", flush=True)
     for i in range(8):
@@ -350,18 +289,12 @@ def animation_simple(roue: list, index_gagnant: int) -> None:
 
 
 def animer_tirage(roue: list, index_gagnant: int) -> None:
-    """Anime le tirage et s'arrête sur la case index_gagnant de la roue."""
     if couleurs_disponibles():
         animation_couleur(roue, index_gagnant)
     else:
         animation_simple(roue, index_gagnant)
 
 
-# ----------------------------------------------------------------------------
-# Écran de résultat
-# ----------------------------------------------------------------------------
-
-# un style par issue : bannière, dégradé des chiffres, ombre, confettis ou bruit
 STYLES: dict = {
     "jackpot": {"banniere": "★ ★ ★  J A C K P O T  ★ ★ ★", "degrade": ARC_EN_CIEL,
                 "haut": OR, "bas": ROSE, "ombre": (20, 70, 110), "confettis": True},
@@ -377,7 +310,6 @@ STYLES: dict = {
 
 
 def issue(numero: int, gain_net: float) -> str:
-    """Retourne jackpot, gagne, partage ou perdu."""
     res = "perdu"
     if gain_net > 0 and numero == 0:
         res = "jackpot"
@@ -389,7 +321,6 @@ def issue(numero: int, gain_net: float) -> str:
 
 
 def grille_vide() -> list:
-    """Grille de cases [caractère, couleur du texte, couleur du fond]."""
     res = []
     for y in range(HAUTEUR_ECRAN):
         ligne = []
@@ -400,20 +331,17 @@ def grille_vide() -> list:
 
 
 def ecrire(grille: list, y: int, x: int, texte: str, couleur: tuple, fond: tuple) -> None:
-    """Écrit un texte dans la grille."""
     for i in range(len(texte)):
         grille[y][x + i] = [texte[i], couleur, fond]
 
 
 def ecrire_degrade(grille: list, y: int, texte: str, palette: list) -> None:
-    """Écrit un texte centré dont les lettres suivent un dégradé (liste de couleurs)."""
     x = (LARGEUR_ECRAN - len(texte)) // 2
     for i in range(len(texte)):
         grille[y][x + i] = [texte[i], couleur_degrade(palette, i / max(1, len(texte) - 1)), FOND]
 
 
 def dessiner_nombre(grille: list, y0: int, numero: int, style: dict) -> None:
-    """Dessine le numéro en chiffres géants (dégradé + ombre)."""
     chiffres = str(numero)
     largeur = len(chiffres) * 10 + (len(chiffres) - 1) * 2
     x0 = (LARGEUR_ECRAN - largeur) // 2
@@ -434,7 +362,6 @@ def dessiner_nombre(grille: list, y0: int, numero: int, style: dict) -> None:
 
 
 def construire_ecran(numero: int, gain_net: float, mise: int, argent: float) -> list:
-    """Construit la grille de l'écran de résultat."""
     genre = issue(numero, gain_net)
     style = STYLES[genre]
     grille = grille_vide()
@@ -460,7 +387,6 @@ def construire_ecran(numero: int, gain_net: float, mise: int, argent: float) -> 
 
 
 def afficher_grille(grille: list) -> None:
-    """Redessine l'écran de résultat."""
     lignes = []
     for ligne in grille:
         texte = ""
@@ -471,7 +397,6 @@ def afficher_grille(grille: list) -> None:
 
 
 def animer_ecran(base: list, genre: str) -> None:
-    """Anime un écran de résultat : confettis si gagné, parasites sinon."""
     style = STYLES[genre]
 
     palette = [CYAN, ROSE, OR, (120, 255, 160), BLANC]
@@ -495,13 +420,11 @@ def animer_ecran(base: list, genre: str) -> None:
             grille.append(copie)
 
         if style["confettis"]:
-            # les confettis tombent et finissent par se poser à leur place finale
             for c in confettis:
                 y = int(c[1] - (nb_images - 1 - j) * 1.5)
                 if y in LIGNES_CONFETTIS and grille[y][c[0]][0] == " ":
                     grille[y][c[0]] = [c[2], c[3], FOND]
         else:
-            # parasites qui s'éteignent peu à peu
             for i in range(int(60 * (1 - j / (nb_images - 1)))):
                 y = random.randrange(HAUTEUR_ECRAN)
                 x = random.randrange(LARGEUR_ECRAN)
@@ -513,12 +436,10 @@ def animer_ecran(base: list, genre: str) -> None:
 
 
 def resultat_couleur(numero: int, gain_net: float, mise: int, argent: float) -> None:
-    """Écran de résultat de la roulette."""
     animer_ecran(construire_ecran(numero, gain_net, mise, argent), issue(numero, gain_net))
 
 
 def resultat_simple(numero: int, gain_net: float, mise: int, argent: float) -> None:
-    """Version texte pour les terminaux sans couleurs."""
     genre = issue(numero, gain_net)
     print()
     print("Résultat :", numero, "(" + nom_couleur(numero).lower() + ")")
@@ -531,7 +452,6 @@ def resultat_simple(numero: int, gain_net: float, mise: int, argent: float) -> N
 
 
 def ecran_resultat(numero: int, gain_net: float, mise: int, argent: float) -> None:
-    """Affiche l'écran de résultat (jackpot, gagné, partage ou perdu)."""
     if couleurs_disponibles():
         resultat_couleur(numero, gain_net, mise, argent)
     else:

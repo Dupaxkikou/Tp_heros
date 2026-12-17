@@ -26,12 +26,10 @@ def page6(gameState: dict) -> int:
     manche: int = 1
     erreurs: int = 0
     while manche <= MANCHES and erreurs <= ERREURS_PERMISES:
-        # la recette : une suite de chiffres tirés au hasard, de plus en plus longue
         recette: str = ""
         for i in range(manche + 2):
             recette = recette + str(random.randint(1, 4))
 
-        # on montre la recette, de plus en plus vite
         pause: float = 0.8 - 0.1 * manche
         afficher_simon(0, manche, MANCHES, erreurs, "Regardez bien la recette...")
         time.sleep(1)

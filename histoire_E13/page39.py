@@ -1,4 +1,3 @@
-
 from OUTILS.ecrire import ecrire, effacer
 import random
 import time
@@ -22,12 +21,12 @@ def page39(gameState: dict) -> int:
     ecrire("La pièce tourne dans les airs...")
     time.sleep(3)
 
-    piece: int = random.randint(1, 2)     # 1 = face, 2 = pile
+    piece: int = random.randint(1, 2)
     if piece == 1:
         ecrire("FACE...")
         ecrire("La Mort sourit. « Désolé. »")
         time.sleep(2)
-        res = -1                      # GAME OVER
+        res = -1
     else:
         ecrire("PILE !")
         ecrire("La Mort soupire. « Je te laisse revenir avant la roulette russe. »")

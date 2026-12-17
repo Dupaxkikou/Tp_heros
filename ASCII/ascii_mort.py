@@ -1,11 +1,3 @@
-"""
-ascii_mort : la Mort en pixel art (couleurs 24 bits), de face, avec sa faux.
-Dans le même style que le GAME OVER.
-
-Chaque caractère de IMAGE est l'indice d'une couleur de PALETTE (0 à 9, puis a à z).
-Deux lignes de pixels sont dessinées dans une seule ligne du terminal avec le caractère "▀".
-"""
-
 from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
 
 PALETTE = [
@@ -88,7 +80,6 @@ IMAGE = [
 
 
 def ascii_mort() -> None:
-    """Affiche la Mort (ou une phrase simple si le terminal n'a pas les couleurs)."""
     if not couleurs_disponibles():
         print("La Mort, encapuchonnée, se tient devant vous, sa faux à la main.")
     else:
@@ -103,4 +94,4 @@ def ascii_mort() -> None:
 
 
 if __name__ == "__main__":
-    ascii_mort()   # pour tester l'image seule : python ASCII/ascii_mort.py
+    ascii_mort()

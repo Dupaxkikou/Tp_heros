@@ -4,7 +4,6 @@ def page18(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
 
 
-
     if "malette de jetons" in gameState["inventaire"] and "mafia_passé" not in gameState["inventaire"]:
         res = 26
     else:

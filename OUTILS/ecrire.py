@@ -9,11 +9,11 @@ def effacer() -> None:
 
 def ecrire(texte: str) -> None:
     for lettre in texte:
-        print("_", end="", flush=True)      # la petite barre
+        print("_", end="", flush=True)
         attendre(200000)
-        print("\b \b", end="", flush=True)  # efface la barre
-        print(lettre, end="", flush=True)   # écrit la lettre
+        print("\b \b", end="", flush=True)
+        print(lettre, end="", flush=True)
         attendre(300000)
         if lettre == ".":
-            attendre(1000000)               # pause plus longue après un point
+            attendre(1000000)
     print()

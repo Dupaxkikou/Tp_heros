@@ -3,8 +3,8 @@ import time
 
 def page34(gameState: dict) -> int:
     res: int = -2                     # par défaut : cas non prévu
-    OBJECTIF: int = 30                # nombre d'espaces à taper
-    DELAI: int = 6                    # secondes pour y arriver
+    OBJECTIF: int = 30
+    DELAI: int = 6
 
     effacer()
     ecrire("Fier comme un coq, tu ressors du casino")
