@@ -19,6 +19,7 @@ def page37(gameState: dict) -> int:
         if choix != "1" and choix != "2" and choix != "3":
             print("Choix invalide.")
 
+    # 1 cachette sur 3 est la mauvaise
     mauvaise: int = random.randint(1, 3)
     ecrire("Vous retenez votre souffle...")
     if int(choix) == mauvaise:

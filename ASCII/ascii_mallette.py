@@ -79,6 +79,7 @@ def ascii_mallette() -> None:
         for y in range(0, len(IMAGE), 2):
             ligne = ""
             for x in range(len(IMAGE[y])):
+                # 2 px / car (▀ = haut en fg, bas en bg)
                 haut = PALETTE[int(IMAGE[y][x], 36)]
                 bas = PALETTE[int(IMAGE[y + 1][x], 36)]
                 ligne += fg(haut) + bg(bas) + "▀"

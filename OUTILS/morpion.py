@@ -36,6 +36,7 @@ def _case_gagnante(plateau: list, symbole: str) -> int:
 
 def _coup_ordi(plateau: list) -> int:
     res: int = -1
+    # 1 coup / 4 au hasard sinon il serait imbattable
     if random.randint(1, 4) == 1:
         while res == -1:
             case: int = random.randint(0, 8)

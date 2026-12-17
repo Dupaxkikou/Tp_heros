@@ -87,6 +87,7 @@ def ascii_mort() -> None:
         for y in range(0, len(IMAGE), 2):
             ligne = ""
             for x in range(len(IMAGE[y])):
+                # 1 car = 2 px : y=haut, y+1=bas. int(.,36) pr lire 0-9 puis a-z
                 haut = PALETTE[int(IMAGE[y][x], 36)]
                 bas = PALETTE[int(IMAGE[y + 1][x], 36)]
                 ligne += fg(haut) + bg(bas) + "▀"

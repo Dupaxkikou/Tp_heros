@@ -83,6 +83,7 @@ def ascii_portrait() -> None:
         for y in range(0, len(IMAGE), 2):
             ligne = ""
             for x in range(len(IMAGE[y])):
+                # pareil que ascii_mort, 2 px par car
                 haut = PALETTE[int(IMAGE[y][x], 36)]
                 bas = PALETTE[int(IMAGE[y + 1][x], 36)]
                 ligne += fg(haut) + bg(bas) + "▀"

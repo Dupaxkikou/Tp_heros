@@ -31,6 +31,7 @@ def distance_tapis(x: float, y: float) -> float:
     rayon = 6.0
     qx = abs(x - 30.5) - (demi_l - rayon)
     qy = abs(y - 20.5) - (demi_h - rayon)
+    # dist au rectangle arrondi (formule trouvee sur internet)
     res = math.hypot(max(qx, 0), max(qy, 0)) + min(max(qx, qy), 0) - rayon
     return res
 
@@ -68,6 +69,7 @@ TAPIS: list = construire_tapis()
 
 def couleur_de(u: float, v: float, valeur: int, lueur: bool) -> tuple | None:
     res = None
+    # puissance 5 au lieu de 2 -> carre aux coins arrondis
     n = (abs(u) ** 5 + abs(v) ** 5) ** 0.2
     if n <= 1.0:
         if n > 0.82:
@@ -134,8 +136,10 @@ def animation_couleur(de1: int, de2: int) -> None:
     print("\033[2J", end="")
     for i in range(nb_images + 1):
         t = i / nb_images
+        # ralentit vers la fin (t de 0 a 1)
         freinage = 1 - (1 - t) ** 3
         angles = [2 * math.pi * 2.5 * (1 - freinage), -2 * math.pi * 3 * (1 - freinage)]
+        # rebonds : sin en val abs, de + en + petits
         hauteurs = [12 * (1 - t) * abs(math.sin(t * 10)),
                     12 * (1 - t) * abs(math.sin(t * 10 + 1.3))]
         positions = [19 + 3 * (1 - t) * math.sin(t * 14), 42 + 3 * (1 - t) * math.sin(t * 14 + 2)]

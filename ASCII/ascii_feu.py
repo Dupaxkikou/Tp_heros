@@ -55,8 +55,10 @@ def mettre_a_jour_feu(chaleur: list, croissance: float) -> None:
 
     for y in range(derniere):
         for x in range(LARGEUR):
+            # la chaleur vient de la ligne du dessous, un peu decalee (reste ds l'ecran)
             source = min(max(x + random.randint(-1, 1), 0), LARGEUR - 1)
             valeur = chaleur[y + 1][source]
+            # 4 chances / 10 de refroidir
             if random.randint(0, 9) < 4:
                 valeur -= 1
             chaleur[y][x] = max(valeur, 0)

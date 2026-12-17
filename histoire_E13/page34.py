@@ -23,6 +23,7 @@ def page34(gameState: dict) -> int:
         essais = essais + 1
         print()
         ecrire("Essai " + str(essais) + "/3 - À TON ESPACE ! (puis Entrée)")
+        # chrono = heure avant/apres la saisie
         debut: float = time.time()
         saisie: str = input("> ")
         duree: float = time.time() - debut

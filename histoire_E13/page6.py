@@ -28,6 +28,7 @@ def page6(gameState: dict) -> int:
     while manche <= MANCHES and erreurs <= ERREURS_PERMISES:
         recette: str = ""
         for i in range(manche + 2):
+            # chiffre 1-4 ajoute a chaque manche
             recette = recette + str(random.randint(1, 4))
 
         pause: float = 0.8 - 0.1 * manche

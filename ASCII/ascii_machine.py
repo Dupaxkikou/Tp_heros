@@ -89,10 +89,12 @@ def dessiner_lumieres(image: list, i: int, lueur: bool) -> None:
 
 
 def couleur_rouleau(u: int, y: int, decalage: float) -> tuple:
+    # s = pos ds la bande de symboles (12 px par symbole)
     s = int(math.floor(y - 13 + decalage))
     v = s % 12
     couleur = FENETRE
     if v < 10:
+        # % 4 car 4 symboles qui tournent en boucle
         code = SYMBOLES[(s // 12) % 4][v][u]
         if code != ".":
             couleur = COULEURS_SYMBOLES[code]
@@ -178,7 +180,9 @@ def animation_couleur(r1: str, r2: str, r3: str) -> None:
         decalages = []
         for k in range(3):
             p = min(1.0, i / durees[k])
+            # meme ralenti que les des
             freinage = 1 - (1 - p) ** 3
+            # 48 = 1 tour complet (4 x 12), + de tours pr les rouleaux d'apres
             decalages.append(finales[k] + 48 * (3 + k) * (1 - freinage))
         levier = 0.0
         if i < 8:

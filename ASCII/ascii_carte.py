@@ -6,9 +6,11 @@ def poser(image: list, motif: list, x: int, y: int, couleurs: dict, zoom: int, r
     largeur: int = len(motif[0])
     for ligne in range(hauteur * zoom):
         for colonne in range(largeur * zoom):
+            # zoom = chaque px du motif est repete zoom fois
             i: int = ligne // zoom
             j: int = colonne // zoom
             if retourne:
+                # retourne = carte a l'envers (moitie du bas)
                 i = hauteur - 1 - i
                 j = largeur - 1 - j
             if motif[i][j] != ".":
@@ -150,6 +152,7 @@ def afficher_pixels(image: list) -> None:
             bas: tuple | None = image[y + 1][x]
             if haut is None and bas is None:
                 ligne += RESET + " "
+            # ▄ si seul le bas est colore
             elif haut is None:
                 ligne += RESET + fg(bas) + "▄"
             elif bas is None:

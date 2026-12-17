@@ -8,6 +8,7 @@ def _varier(labyrinthe: list) -> list:
     for ligne in labyrinthe:
         nouveau.append(ligne)
 
+    # 1 fois / 3 on perce 3 murs au hasard (plusieurs chemins)
     if random.randint(1, 3) == 1:
         ouverts: int = 0
         while ouverts < 3:
@@ -22,6 +23,7 @@ def _varier(labyrinthe: list) -> list:
 def _voir(labyrinthe: list, vus: list, x: int, y: int, rayon: int) -> None:
     for ligne in range(len(labyrinthe)):
         for colonne in range(len(labyrinthe[ligne])):
+            # cercle autour du joueur (pythagore sans racine)
             if (colonne - x) ** 2 + (ligne - y) ** 2 <= rayon ** 2:
                 vus[ligne][colonne] = True
 

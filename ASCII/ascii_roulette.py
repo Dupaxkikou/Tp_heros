@@ -147,6 +147,7 @@ def couleur_pixel(roue: list, x: int, y: int, rotation: float,
     a = POLAIRE[y][x][1]
 
     if r <= 22:
+        # % 1.0 pr rester entre 0 et 1 (1 tour)
         tour = ((a - rotation) / (2 * math.pi)) % 1.0
         position = tour * len(roue)
         numero_case = int(position)
@@ -173,6 +174,7 @@ def couleur_pixel(roue: list, x: int, y: int, rotation: float,
                 res = CYAN
             else:
                 rayon_colore = (75, 25, 125)
+                # 8 rayons, 1 sur 2 plus clair
                 if int(tour * 8) % 2 == 1:
                     rayon_colore = (30, 70, 130)
                 res = eclaircir(rayon_colore, 0.7 + r / 20)
@@ -218,6 +220,7 @@ def afficher_image_roue(image: list, titre: str, pied: str) -> None:
 
 
 def angle_roue(t: float, rotation_finale: float) -> float:
+    # ease out, roue ralentit
     freinage = 1 - (1 - t) ** 2
     return rotation_finale - 2 * math.pi * 1.2 * (1 - freinage)
 
@@ -231,7 +234,9 @@ def angle_bille(t: float, rotation_finale: float, centre_case: float,
 
 def distance_bille(t: float) -> float:
     d = min(1.0, max(0.0, (t - 0.7) / 0.3))
+    # smoothstep
     lisse = d * d * (3 - 2 * d)
+    # la bille descend vers la case + petits rebonds (sin)
     res = 18.5 - 3.5 * lisse + 0.9 * abs(math.sin(d * 3 * math.pi)) * (1 - d)
     return res
 
@@ -239,6 +244,7 @@ def distance_bille(t: float) -> float:
 def animation_couleur(roue: list, index_gagnant: int) -> None:
     pas = 2 * math.pi / len(roue)
     centre_case = (index_gagnant + 0.5) * pas
+    # -pi/2 = case sous le repere ▼ (en haut)
     rotation_finale = -math.pi / 2 - centre_case
     tours_bille = 5 + random.random() * 1.5
     numero = roue[index_gagnant]

@@ -17,6 +17,7 @@ def page30(gameState: dict) -> int:
     ecrire("Voici votre duel : vous allez tirer une carte dans un jeu de 52 cartes. Si vous tirez une carte rouge, vous gardez la mallette. Si vous tirez une carte noire, vous perdez tout.")
     ecrire("Choisissez un nombre entre 1 et 52 :")
     input (">")
+    # le nombre tape au dessus sert a rien, tirage au hasard
     carte : list = paquet[random.randint(0,51)]
     ascii_carte([carte[0], carte[1]])
     ecrire(f"Tu as tiré un {carte[0]} de {carte[1]}")
