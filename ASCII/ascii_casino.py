@@ -1,5 +1,4 @@
 from ASCII.ascii_chambre import afficher_image, nouvelle_image
-from ASCII.ascii_gameover import couleurs_disponibles
 from ASCII.ascii_police import HAUTEUR, LARGEUR, disque, rectangle
 
 OR = (235, 195, 70)
@@ -91,17 +90,14 @@ def dessiner_de(image: list, x: int, y: int) -> None:
 
 
 def ascii_casino() -> None:
-    if not couleurs_disponibles():
-        print("Devant vous, deux portes : la roulette à gauche, les dés à droite.")
-    else:
-        image = nouvelle_image()
-        dessiner_facade(image)
-        dessiner_lampes(image)
-        dessiner_porte(image, 7)
-        dessiner_porte(image, 37)
-        dessiner_roulette(image, 17, 21)
-        dessiner_de(image, 42, 17)
-        afficher_image(image)
+    image = nouvelle_image()
+    dessiner_facade(image)
+    dessiner_lampes(image)
+    dessiner_porte(image, 7)
+    dessiner_porte(image, 37)
+    dessiner_roulette(image, 17, 21)
+    dessiner_de(image, 42, 17)
+    afficher_image(image)
 
 
 if __name__ == "__main__":

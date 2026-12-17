@@ -1,4 +1,4 @@
-from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import RESET, bg, fg
 
 LARGEUR = 64
 HAUTEUR = 36
@@ -126,31 +126,28 @@ def dessiner_homme(image: list) -> None:
 
 
 def ascii_police(nom: str) -> None:
-    if not couleurs_disponibles():
-        print("Une voiture de police vous arrête : " + nom + ", les mains en l'air !")
-    else:
-        nom = nom[:20]
-        image = []
-        for y in range(HAUTEUR):
-            image.append([(0, 0, 0)] * LARGEUR)
-        dessiner_decor(image)
-        dessiner_lumieres(image)
-        dessiner_voiture(image)
-        dessiner_homme(image)
+    nom = nom[:20]
+    image = []
+    for y in range(HAUTEUR):
+        image.append([(0, 0, 0)] * LARGEUR)
+    dessiner_decor(image)
+    dessiner_lumieres(image)
+    dessiner_voiture(image)
+    dessiner_homme(image)
 
-        print("\033[2J\033[H", end="")
-        for y in range(0, HAUTEUR, 2):
-            ligne = ""
-            for x in range(LARGEUR):
-                ligne += fg(image[y][x]) + bg(image[y + 1][x]) + "▀"
-            print(ligne + RESET)
+    print("\033[2J\033[H", end="")
+    for y in range(0, HAUTEUR, 2):
+        ligne = ""
+        for x in range(LARGEUR):
+            ligne += fg(image[y][x]) + bg(image[y + 1][x]) + "▀"
+        print(ligne + RESET)
 
-        colonne_nom = max(1, HOMME_X - len(nom) // 2 + 1)
-        print("\033[11A\033[" + str(colonne_nom) + "G" + bg((28, 14, 55)) + fg(JAUNE) + nom + RESET, end="")
-        print("\033[11B\r", end="")
+    colonne_nom = max(1, HOMME_X - len(nom) // 2 + 1)
+    print("\033[11A\033[" + str(colonne_nom) + "G" + bg((28, 14, 55)) + fg(JAUNE) + nom + RESET, end="")
+    print("\033[11B\r", end="")
 
-        message = "POLICE ! Ne bougez plus, " + nom + " !"
-        print(fg(JAUNE) + message.center(LARGEUR) + RESET)
+    message = "POLICE ! Ne bougez plus, " + nom + " !"
+    print(fg(JAUNE) + message.center(LARGEUR) + RESET)
 
 
 if __name__ == "__main__":

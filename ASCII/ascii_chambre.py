@@ -1,6 +1,6 @@
 import time
 
-from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import RESET, bg, fg
 from ASCII.ascii_police import HAUTEUR, LARGEUR, disque, rectangle
 
 BOIS = (110, 62, 40)
@@ -130,25 +130,19 @@ def afficher_image(image: list) -> None:
 
 
 def ascii_lit() -> None:
-    if not couleurs_disponibles():
-        print("La nuit tombe sur la chambre... Vous passez un moment très tendre.")
-    else:
-        image = nouvelle_image()
-        dessiner_chambre(image)
-        dessiner_couple(image)
-        dessiner_coeur(image, 27, 3)
-        afficher_image(image)
+    image = nouvelle_image()
+    dessiner_chambre(image)
+    dessiner_couple(image)
+    dessiner_coeur(image, 27, 3)
+    afficher_image(image)
 
 
 def ascii_patron() -> None:
-    if not couleurs_disponibles():
-        print("La porte s'ouvre d'un coup : le patron est là, furieux !")
-    else:
-        image = nouvelle_image()
-        dessiner_chambre(image)
-        dessiner_couple_surpris(image)
-        dessiner_porte_et_patron(image)
-        afficher_image(image)
+    image = nouvelle_image()
+    dessiner_chambre(image)
+    dessiner_couple_surpris(image)
+    dessiner_porte_et_patron(image)
+    afficher_image(image)
 
 
 def ascii_chambre() -> None:

@@ -1,4 +1,4 @@
-from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import RESET, bg, fg
 
 
 def poser(image: list, motif: list, x: int, y: int, couleurs: dict, zoom: int, retourne: bool) -> None:
@@ -166,22 +166,19 @@ def ascii_carte(carte: list) -> None:
     valeur: str = carte[0]
     couleur: str = carte[1]
 
-    if not couleurs_disponibles():
-        print(f"Carte tirée : {valeur} de {couleur}")
-    else:
-        encre: tuple = (30, 28, 45)
-        if couleur == "Coeur" or couleur == "Carreau":
-            encre = (200, 30, 55)
+    encre: tuple = (30, 28, 45)
+    if couleur == "Coeur" or couleur == "Carreau":
+        encre = (200, 30, 55)
 
-        image: list = fond_carte()
-        poser_coins(image, valeur, couleur, encre)
-        if valeur == "As":
-            poser(image, grand_symbole(couleur), 6, 13, {"#": encre}, 2, False)
-        elif valeur == "Valet" or valeur == "Dame" or valeur == "Roi":
-            poser_figure(image, valeur, couleur, encre)
-        else:
-            poser_points(image, int(valeur), couleur, encre)
-        afficher_pixels(image)
+    image: list = fond_carte()
+    poser_coins(image, valeur, couleur, encre)
+    if valeur == "As":
+        poser(image, grand_symbole(couleur), 6, 13, {"#": encre}, 2, False)
+    elif valeur == "Valet" or valeur == "Dame" or valeur == "Roi":
+        poser_figure(image, valeur, couleur, encre)
+    else:
+        poser_points(image, int(valeur), couleur, encre)
+    afficher_pixels(image)
 
 
 if __name__ == "__main__":

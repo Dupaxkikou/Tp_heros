@@ -2,7 +2,6 @@ import math
 import random
 import time
 
-from ASCII.ascii_gameover import couleurs_disponibles
 from ASCII.ascii_roulette import (BLANC, CYAN, FOND, OR, ROSE, animer_ecran, dessiner_nombre,
                                   ecrire, ecrire_degrade, eclaircir, grille_vide,
                                   ligne_composee, ligne_degrade, lignes_image, melanger,
@@ -203,22 +202,8 @@ def animation_couleur(r1: str, r2: str, r3: str) -> None:
         time.sleep(0.1)
 
 
-def animation_simple(r1: str, r2: str, r3: str) -> None:
-    print()
-    print("Les rouleaux tournent...")
-    time.sleep(1)
-    print("[ " + r1 + " ]", end="", flush=True)
-    time.sleep(0.7)
-    print("[ " + r2 + " ]", end="", flush=True)
-    time.sleep(0.7)
-    print("[ " + r3 + " ]")
-
-
 def animer_machine(r1: str, r2: str, r3: str) -> None:
-    if couleurs_disponibles():
-        animation_couleur(r1, r2, r3)
-    else:
-        animation_simple(r1, r2, r3)
+    animation_couleur(r1, r2, r3)
 
 
 def issue_machine(r1: str, r2: str, r3: str) -> str:
@@ -254,20 +239,7 @@ def construire_ecran_machine(r1: str, r2: str, r3: str, gain_net: float, mise: i
     return grille
 
 
-def resultat_simple(r1: str, r2: str, r3: str, gain_net: float, mise: int) -> None:
-    genre = issue_machine(r1, r2, r3)
-    if genre == "jackpot":
-        print("JACKPOT ! Vous gagnez " + f"{gain_net:g}" + "€ de bénéfice !")
-    elif genre == "rembourse":
-        print("Deux symboles identiques : vous récupérez votre mise.")
-    else:
-        print("Perdu... Vous perdez " + str(mise) + "€.")
-
-
 def ecran_resultat_machine(r1: str, r2: str, r3: str, gain_net: float, mise: int,
                            argent: float) -> None:
-    if couleurs_disponibles():
-        animer_ecran(construire_ecran_machine(r1, r2, r3, gain_net, mise, argent),
-                     issue_machine(r1, r2, r3))
-    else:
-        resultat_simple(r1, r2, r3, gain_net, mise)
+    animer_ecran(construire_ecran_machine(r1, r2, r3, gain_net, mise, argent),
+                 issue_machine(r1, r2, r3))

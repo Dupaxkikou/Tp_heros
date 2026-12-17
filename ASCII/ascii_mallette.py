@@ -1,4 +1,4 @@
-from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import RESET, bg, fg
 
 PALETTE = [
     (24, 14, 40),
@@ -58,32 +58,14 @@ IMAGE = [
 
 
 def ascii_mallette() -> None:
-    if not couleurs_disponibles():
-        print(r"""
-                 ______________
-                /  __________  \
-               |  |          |  |
-               |__|          |__|
-   __________________________________________
-   |                                        |
-   |  ____                            ____  |
-   | |____|          _______         |____| |
-   |                / $$$$$ \               |
-   |  __________    | $   $ |   __________  |
-   | |__________|   | $$$$$ |  |__________| |
-   |                \_______/               |
-   |________________________________________|
-      |__|                            |__|
-""")
-    else:
-        for y in range(0, len(IMAGE), 2):
-            ligne = ""
-            for x in range(len(IMAGE[y])):
-                # 2 px / car (▀ = haut en fg, bas en bg)
-                haut = PALETTE[int(IMAGE[y][x], 36)]
-                bas = PALETTE[int(IMAGE[y + 1][x], 36)]
-                ligne += fg(haut) + bg(bas) + "▀"
-            print(ligne + RESET)
+    for y in range(0, len(IMAGE), 2):
+        ligne = ""
+        for x in range(len(IMAGE[y])):
+            # 2 px / car (▀ = haut en fg, bas en bg)
+            haut = PALETTE[int(IMAGE[y][x], 36)]
+            bas = PALETTE[int(IMAGE[y + 1][x], 36)]
+            ligne += fg(haut) + bg(bas) + "▀"
+        print(ligne + RESET)
 
 
 if __name__ == "__main__":

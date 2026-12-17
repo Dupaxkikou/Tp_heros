@@ -1,4 +1,4 @@
-from ASCII.ascii_gameover import RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import RESET, bg, fg
 
 PALETTE = [
     (24, 14, 40),
@@ -80,18 +80,15 @@ IMAGE = [
 
 
 def ascii_mort() -> None:
-    if not couleurs_disponibles():
-        print("La Mort, encapuchonnée, se tient devant vous, sa faux à la main.")
-    else:
-        print("\033[2J\033[H", end="")
-        for y in range(0, len(IMAGE), 2):
-            ligne = ""
-            for x in range(len(IMAGE[y])):
-                # 1 car = 2 px : y=haut, y+1=bas. int(.,36) pr lire 0-9 puis a-z
-                haut = PALETTE[int(IMAGE[y][x], 36)]
-                bas = PALETTE[int(IMAGE[y + 1][x], 36)]
-                ligne += fg(haut) + bg(bas) + "▀"
-            print(ligne + RESET)
+    print("\033[2J\033[H", end="")
+    for y in range(0, len(IMAGE), 2):
+        ligne = ""
+        for x in range(len(IMAGE[y])):
+            # 1 car = 2 px : y=haut, y+1=bas. int(.,36) pr lire 0-9 puis a-z
+            haut = PALETTE[int(IMAGE[y][x], 36)]
+            bas = PALETTE[int(IMAGE[y + 1][x], 36)]
+            ligne += fg(haut) + bg(bas) + "▀"
+        print(ligne + RESET)
 
 
 if __name__ == "__main__":

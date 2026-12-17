@@ -1,7 +1,7 @@
 import random
 import time
 
-from ASCII.ascii_gameover import POLICE, RESET, bg, couleurs_disponibles, fg
+from ASCII.ascii_gameover import POLICE, RESET, bg, fg
 
 LARGEUR = 60
 HAUTEUR = 36
@@ -85,28 +85,23 @@ def afficher_image(chaleur: list, grille: list, seuils: list, progression: float
 
 
 def ascii_feu() -> None:
-    if not couleurs_disponibles():
-        for message in MESSAGES:
-            print(message)
-            time.sleep(1)
-    else:
-        chaleur = []
-        seuils = []
-        for y in range(HAUTEUR):
-            chaleur.append([0] * LARGEUR)
-            seuils.append([])
-            for x in range(LARGEUR):
-                seuils[y].append(random.random())
-        grille = grille_texte()
+    chaleur = []
+    seuils = []
+    for y in range(HAUTEUR):
+        chaleur.append([0] * LARGEUR)
+        seuils.append([])
+        for x in range(LARGEUR):
+            seuils[y].append(random.random())
+    grille = grille_texte()
 
-        print("\033[2J", end="")
-        for image in range(NB_IMAGES):
-            croissance = min(image / 35, 1)
-            progression = max((image - 40) / 25, 0)
-            mettre_a_jour_feu(chaleur, croissance)
-            afficher_image(chaleur, grille, seuils, progression)
-            time.sleep(0.06)
-        time.sleep(1.5)
+    print("\033[2J", end="")
+    for image in range(NB_IMAGES):
+        croissance = min(image / 35, 1)
+        progression = max((image - 40) / 25, 0)
+        mettre_a_jour_feu(chaleur, croissance)
+        afficher_image(chaleur, grille, seuils, progression)
+        time.sleep(0.06)
+    time.sleep(1.5)
     print("\033[2J\033[H", end="")
 
 

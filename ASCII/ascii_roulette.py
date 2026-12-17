@@ -2,7 +2,7 @@ import math
 import random
 import time
 
-from ASCII.ascii_gameover import bg, couleurs_disponibles, fg, RESET
+from ASCII.ascii_gameover import bg, fg, RESET
 
 
 ROUGES: list = [
@@ -284,21 +284,8 @@ def animation_couleur(roue: list, index_gagnant: int) -> None:
         time.sleep(0.12)
 
 
-def animation_simple(roue: list, index_gagnant: int) -> None:
-    print()
-    print("La bille tourne", end="", flush=True)
-    for i in range(8):
-        time.sleep(0.25)
-        print(".", end="", flush=True)
-    print()
-    print("Numéro gagnant :", roue[index_gagnant])
-
-
 def animer_tirage(roue: list, index_gagnant: int) -> None:
-    if couleurs_disponibles():
-        animation_couleur(roue, index_gagnant)
-    else:
-        animation_simple(roue, index_gagnant)
+    animation_couleur(roue, index_gagnant)
 
 
 STYLES: dict = {
@@ -445,20 +432,5 @@ def resultat_couleur(numero: int, gain_net: float, mise: int, argent: float) -> 
     animer_ecran(construire_ecran(numero, gain_net, mise, argent), issue(numero, gain_net))
 
 
-def resultat_simple(numero: int, gain_net: float, mise: int, argent: float) -> None:
-    genre = issue(numero, gain_net)
-    print()
-    print("Résultat :", numero, "(" + nom_couleur(numero).lower() + ")")
-    if genre == "perdu":
-        print("Perdu ! Tu perds", mise, "euros.")
-    elif genre == "partage":
-        print("Le zéro sort : la règle du partage te fait perdre", mise / 2, "euros.")
-    else:
-        print("Bravo ! Tu gagnes", gain_net, "euros de bénéfice.")
-
-
 def ecran_resultat(numero: int, gain_net: float, mise: int, argent: float) -> None:
-    if couleurs_disponibles():
-        resultat_couleur(numero, gain_net, mise, argent)
-    else:
-        resultat_simple(numero, gain_net, mise, argent)
+    resultat_couleur(numero, gain_net, mise, argent)

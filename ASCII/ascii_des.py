@@ -2,7 +2,6 @@ import math
 import random
 import time
 
-from ASCII.ascii_gameover import couleurs_disponibles
 from ASCII.ascii_roulette import (BLANC, CYAN, FOND, OR, ROSE, animer_ecran, dessiner_nombre,
                                   ecrire, ecrire_degrade, eclaircir, grille_vide,
                                   ligne_composee, ligne_degrade, lignes_image, melanger,
@@ -165,21 +164,8 @@ def animation_couleur(de1: int, de2: int) -> None:
         time.sleep(0.12)
 
 
-def animation_simple(de1: int, de2: int) -> None:
-    print()
-    print("Les dés roulent", end="", flush=True)
-    for i in range(6):
-        time.sleep(0.25)
-        print(".", end="", flush=True)
-    print()
-    print("Dé 1 :", de1, "- Dé 2 :", de2, "- Total :", de1 + de2)
-
-
 def animer_lancer(de1: int, de2: int) -> None:
-    if couleurs_disponibles():
-        animation_couleur(de1, de2)
-    else:
-        animation_simple(de1, de2)
+    animation_couleur(de1, de2)
 
 
 def issue_des(gain_net: float, mise: int) -> str:
@@ -210,17 +196,6 @@ def construire_ecran_des(de1: int, de2: int, gain_net: float, mise: int, argent:
     return grille
 
 
-def resultat_simple(de1: int, de2: int, gain_net: float, mise: int) -> None:
-    print()
-    if gain_net > 0:
-        print("Bravo ! Tu gagnes", gain_net, "euros de bénéfice.")
-    else:
-        print("Perdu ! Tu perds", mise, "euros.")
-
-
 def ecran_resultat_des(de1: int, de2: int, gain_net: float, mise: int, argent: float) -> None:
-    if couleurs_disponibles():
-        animer_ecran(construire_ecran_des(de1, de2, gain_net, mise, argent),
-                     issue_des(gain_net, mise))
-    else:
-        resultat_simple(de1, de2, gain_net, mise)
+    animer_ecran(construire_ecran_des(de1, de2, gain_net, mise, argent),
+                 issue_des(gain_net, mise))
