@@ -33,7 +33,7 @@ def page19(gameState: dict) -> int:
                 ecrire(f"Il vous reste {essai} essai(s).")
      
     ecrire("Vous finissez votre journée de travail et vous rentrez chez vous.")
-    input("Appuyez sur entrée pour continuer")
+    input("Appuyez sur entrée pour continuer...")
     res = 23
 
     return res
