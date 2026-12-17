@@ -18,6 +18,8 @@ def page26(gameState: dict) -> int:
         ecrire("Tu as choisi la pilule rouge. Tu rends la mallette et tu es libéré.")
         res = 28
         gameState["inventaire"].append("mafia_passé")
+        if "malette de jetons" in gameState["inventaire"]:
+            gameState["inventaire"].remove("malette de jetons")
         
     elif choix == "2":
         res = 29
