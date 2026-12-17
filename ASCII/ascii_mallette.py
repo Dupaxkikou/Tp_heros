@@ -95,4 +95,4 @@ def ascii_mallette() -> None:
 
 
 if __name__ == "__main__":
-    ascii_mallette()   # pour tester le dessin seul : python ASCII/ascii_mallette.py
+    ascii_mallette()   # pour tester le dessin seul : python -m ASCII.ascii_mallette
