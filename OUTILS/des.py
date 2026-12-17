@@ -5,10 +5,6 @@ import random
 from ASCII.ascii_des import animer_lancer, ecran_resultat_des
 
 
-# Les deux paris possibles : le bénéfice est égal à la mise
-PARIS: list = ["1", "2"]
-
-
 def _afficher_regles() -> None:
     """Affiche les deux paris possibles."""
 
@@ -51,7 +47,7 @@ def lancer_des(gameState: dict) -> float:
         _afficher_regles()
 
         choix: str = input("Ton choix : ").strip()
-        if choix not in PARIS:
+        if choix != "1" and choix != "2":
             print("Choix invalide. Partie annulée.")
         else:
             mise_saisie: str = input("Combien veux-tu miser ? ").strip()

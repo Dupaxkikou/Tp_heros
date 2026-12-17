@@ -5,19 +5,25 @@ import random
 from ASCII.ascii_roulette import ROUGES, animer_tirage, ecran_resultat
 
 
-ROUE: list = [
-    0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13,
-    36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14,
-    31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26,
-]
+def _roue() -> list:
+    """L'ordre des cases sur la roue française."""
+
+    res: list = [
+        0, 32, 15, 19, 4, 21, 2, 25, 17, 34, 6, 27, 13,
+        36, 11, 30, 8, 23, 10, 5, 24, 16, 33, 1, 20, 14,
+        31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26,
+    ]
+    return res
 
 
 def _lancer_bille() -> int:
     """Tire la case gagnante au hasard et anime la bille jusqu'à cette case."""
 
-    index_gagnant: int = random.randint(0, len(ROUE) - 1)
-    animer_tirage(ROUE, index_gagnant)
-    return ROUE[index_gagnant]
+    roue: list = _roue()
+    index_gagnant: int = random.randint(0, len(roue) - 1)
+    animer_tirage(roue, index_gagnant)
+    res: int = roue[index_gagnant]
+    return res
 
 
 def roulette(gameState: dict) -> float:
